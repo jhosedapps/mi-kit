@@ -6,6 +6,17 @@
   <title>Mi Kit — Herramientas útiles para tu día a día</title>
   <meta name="description" content="Mi Kit es una familia de apps gratuitas para el día a día: PDF, hoja de vida, fotos para documentos y más.">
   <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mi Kit — Herramientas útiles para tu día a día">
+  <meta property="og:description" content="Mi Kit es una familia de apps gratuitas para el día a día: PDF, hoja de vida, fotos para documentos y más.">
+  <meta property="og:url" content="https://mi-kit.app/">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mi Kit","url":"https://mi-kit.app/","logo":"https://mi-kit.app/icon-512.png","email":"soporte@mi-kit.app"}</script>
   <style>
     :root {
       --rojo: #C62828;
@@ -35,9 +46,7 @@
     }
     .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
     .marca .sello {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--rojo); color: #fff;
-      display: grid; place-items: center; font-size: .95rem; font-weight: 800;
+      width: 36px; height: 36px; display: block;
     }
     .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
     .barra nav a:hover { color: var(--rojo); }
@@ -118,7 +127,7 @@
   <header>
     <div class="barra">
       <a class="marca" href="#">
-        <span class="sello">MK</span>
+        <img class="sello" src="/logo.svg" alt="" width="36" height="36">
         Mi Kit
       </a>
       <nav>
@@ -177,19 +186,19 @@
       {
         nombre: "Mi Kit PDF",
         descripcion: "Une, organiza y crea archivos PDF en segundos.",
-        url: "https://mi-kit-pdf.vercel.app",
+        url: "https://pdf.mi-kit.app",
         icono: "pdf"
       },
       {
         nombre: "Mi Kit Hoja de Vida",
         descripcion: "Crea tu hoja de vida con formato profesional y descárgala en PDF.",
-        url: "https://mi-kit-hoja-de-vida.vercel.app",
+        url: "https://cv.mi-kit.app",
         icono: "cv"
       },
       {
         nombre: "Mi Kit Foto Documento",
         descripcion: "Fotos con la medida correcta para cédula, pasaporte, visa y hoja de vida.",
-        url: "https://mi-kit-foto-documento.vercel.app",
+        url: "https://foto.mi-kit.app",
         icono: "foto"
       }
     ];
