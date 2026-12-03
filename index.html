@@ -109,6 +109,15 @@
     .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
     .por-que p { color: var(--gris); font-size: .95rem; }
 
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
     footer {
       background: #fff; border-top: 1px solid var(--borde);
       text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
@@ -135,6 +144,7 @@
       </a>
       <nav>
         <a href="#apps">Apps</a>
+        <a href="#guias">Guías</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -152,7 +162,26 @@
       <p>Elige la herramienta que necesitas</p>
     </div>
 
-    <div class="apps" id="lista-apps"></div>
+    <div class="apps" id="lista-apps">
+      <div class="app">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <h3>Mi Kit PDF</h3>
+        <p>Une, organiza y crea archivos PDF en segundos.</p>
+        <a class="accion" href="https://pdf.mi-kit.app/" target="_blank" rel="noopener">Abrir Mi Kit PDF</a>
+      </div>
+      <div class="app">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M7 18c.8-2.3 2.7-3.5 5-3.5s4.2 1.2 5 3.5"/></svg></div>
+        <h3>Mi Kit Hoja de Vida</h3>
+        <p>Crea tu hoja de vida con formato profesional y descárgala en PDF.</p>
+        <a class="accion" href="https://cv.mi-kit.app/" target="_blank" rel="noopener">Abrir Mi Kit Hoja de Vida</a>
+      </div>
+      <div class="app">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <h3>Mi Kit Foto Documento</h3>
+        <p>Fotos con la medida correcta para cédula, pasaporte, visa y hoja de vida.</p>
+        <a class="accion" href="https://foto.mi-kit.app/" target="_blank" rel="noopener">Abrir Mi Kit Foto Documento</a>
+      </div>
+    </div>
 
     <div class="por-que">
       <div>
@@ -168,6 +197,36 @@
         <p>Tus archivos se procesan en tu dispositivo.</p>
       </div>
     </div>
+
+    <section class="guias" id="guias">
+      <div class="titulo-seccion">
+        <h2>Guías paso a paso</h2>
+        <p>Aprende a resolver trámites y tareas comunes con nuestras apps</p>
+      </div>
+      <div class="guias-grid">
+        <div>
+          <h3>PDF</h3>
+          <ul>
+            <li><a href="https://pdf.mi-kit.app/guia-unir-pdf.html">Cómo unir varios PDF en uno</a></li>
+            <li><a href="https://pdf.mi-kit.app/guia-escanear-fotos-a-pdf.html">Cómo escanear fotos y pasarlas a PDF</a></li>
+            <li><a href="https://pdf.mi-kit.app/guia-quitar-contrasena-pdf.html">Cómo quitar la contraseña de un PDF</a></li>
+            <li><a href="https://pdf.mi-kit.app/guia-comprimir-pdf.html">Cómo comprimir un PDF</a></li>
+            <li><a href="https://pdf.mi-kit.app/guia-firmar-pdf.html">Cómo firmar un PDF</a></li>
+            <li><a href="https://pdf.mi-kit.app/guias.html">Ver todas las guías de PDF</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hoja de vida</h3>
+          <ul>
+            <li><a href="https://cv.mi-kit.app/guia-hoja-de-vida-sin-experiencia.html">Hoja de vida sin experiencia</a></li>
+            <li><a href="https://cv.mi-kit.app/guia-perfil-profesional.html">Perfil profesional: fórmula y ejemplos</a></li>
+            <li><a href="https://cv.mi-kit.app/guia-datos-hoja-de-vida.html">Qué datos poner y cuáles no en la hoja de vida</a></li>
+            <li><a href="https://cv.mi-kit.app/guia-formato-unico-hoja-de-vida.html">Formato Único de Hoja de Vida (SIGEP)</a></li>
+            <li><a href="https://cv.mi-kit.app/guias.html">Ver todas las guías de hoja de vida</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer id="contacto">
@@ -178,57 +237,7 @@
   </footer>
 
   <script>
-    /* =========================================================
-       CONFIGURACIÓN — edita solo esta parte
-       - url: link de la app. Déjalo vacío ("") si aún no está publicada
-         y saldrá como "Próximamente".
-       ========================================================= */
     const TIKTOK = "@mikitapps";
-
-    const APPS = [
-      {
-        nombre: "Mi Kit PDF",
-        descripcion: "Une, organiza y crea archivos PDF en segundos.",
-        url: "https://pdf.mi-kit.app",
-        icono: "pdf"
-      },
-      {
-        nombre: "Mi Kit Hoja de Vida",
-        descripcion: "Crea tu hoja de vida con formato profesional y descárgala en PDF.",
-        url: "https://cv.mi-kit.app",
-        icono: "cv"
-      },
-      {
-        nombre: "Mi Kit Foto Documento",
-        descripcion: "Fotos con la medida correcta para cédula, pasaporte, visa y hoja de vida.",
-        url: "https://foto.mi-kit.app",
-        icono: "foto"
-      }
-    ];
-    /* ========================================================= */
-
-    const ICONOS = {
-      pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
-      cv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M7 18c.8-2.3 2.7-3.5 5-3.5s4.2 1.2 5 3.5"/></svg>',
-      foto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
-      otra: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
-    };
-
-    const lista = document.getElementById("lista-apps");
-    APPS.forEach(app => {
-      const disponible = app.url.trim() !== "";
-      const tarjeta = document.createElement("div");
-      tarjeta.className = "app" + (disponible ? "" : " pronto");
-      tarjeta.innerHTML = `
-        <div class="icono">${ICONOS[app.icono] || ICONOS.otra}</div>
-        ${disponible ? "" : '<span class="etiqueta">Próximamente</span>'}
-        <h3>${app.nombre}</h3>
-        <p>${app.descripcion}</p>
-        <a class="accion" href="${disponible ? app.url : "#"}" ${disponible ? 'target="_blank" rel="noopener"' : ""}>
-          ${disponible ? "Abrir app" : "Muy pronto"}
-        </a>`;
-      lista.appendChild(tarjeta);
-    });
 
     const usuario = TIKTOK.replace("@", "");
     const linkTiktok = document.getElementById("link-tiktok");
