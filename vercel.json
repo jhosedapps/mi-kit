@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/caja/:path*", "destination": "https://caja.mi-kit.app/:path*", "permanent": true },
+    { "source": "/caja", "destination": "https://caja.mi-kit.app/", "permanent": true },
+    { "source": "/imagen/:path*", "destination": "https://imagen.mi-kit.app/:path*", "permanent": true },
+    { "source": "/imagen", "destination": "https://imagen.mi-kit.app/", "permanent": true },
+    { "source": "/audio/:path*", "destination": "https://audio.mi-kit.app/:path*", "permanent": true },
+    { "source": "/audio", "destination": "https://audio.mi-kit.app/", "permanent": true }
+  ]
+}

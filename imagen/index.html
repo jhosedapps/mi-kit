@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D7191F">
+<title>Mi Kit Imagen – Quitar fondo, foto a texto, vectorizar y catálogo gratis</title>
+<meta name="description" content="Quita el fondo a tus fotos, copia el texto de una foto, vectoriza tu logo a SVG y arma el catálogo de tu negocio para WhatsApp e Instagram. Gratis, sin registro y tus fotos no se suben a internet.">
+<link rel="canonical" href="https://imagen.mi-kit.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imagen.mi-kit.app/">
+<meta property="og:title" content="Mi Kit Imagen – Quitar fondo, foto a texto, vectorizar y catálogo">
+<meta property="og:description" content="Herramientas de imagen gratis y sin subir nada: quitar fondo, foto a texto en español, logo a SVG y catálogo para WhatsApp.">
+<meta property="og:image" content="https://imagen.mi-kit.app/icon-512.png">
+<meta property="og:locale" content="es_CO">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- ADS:START (estadísticas de Vercel: solo versión web) -->
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- ADS:END -->
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Mi Kit Imagen",
+ "url": "https://imagen.mi-kit.app/",
+ "description": "Herramientas de imagen gratis en el navegador: quitar fondo, foto a texto en español (OCR), vectorizar logos a SVG y crear catálogos para WhatsApp e Instagram.",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Cualquiera (navegador web)",
+ "inLanguage": "es",
+ "image": "https://imagen.mi-kit.app/icon-512.png",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "COP" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  { "@type": "Question", "name": "¿Mi Kit Imagen es gratis?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Sí. Quitar fondo, pasar foto a texto, vectorizar y armar el catálogo es gratis, sin registro y sin marca de agua en tus fotos." } },
+  { "@type": "Question", "name": "¿Mis fotos se suben a internet?",
+    "acceptedAnswer": { "@type": "Answer", "text": "No. Todo se procesa en tu celular o computador. Las fotos no se envían a ningún servidor." } },
+  { "@type": "Question", "name": "¿Cómo copio el texto de una foto?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Entra a «Foto a texto», sube o toma la foto, toca «Leer texto» y luego «Copiar texto». La primera vez descarga el lector en español; después funciona sin internet." } },
+  { "@type": "Question", "name": "¿Para qué sirve vectorizar un logo?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Un logo en vector (SVG) se puede agrandar sin pixelarse y se usa en plotters de corte de vinilo, estampado, bordado e imprenta." } }
+ ]
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --brand:#D7191F; --brand-ink:#fff; --brand-soft:#fde8e8;
+  --bg:#f6f4f4; --card:#fff; --fg:#1e1a1a; --muted:#6c6262; --line:#e6dddd; --chip:#efeaea;
+  --gold:#8a5a00; --gold-soft:#fff1d1; --ok:#1f7a4a;
+  --f-display:"Outfit",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --brand:#ef3b41; --brand-ink:#fff; --brand-soft:#3a1a1c;
+  --bg:#141112; --card:#1e1a1b; --fg:#f3eeee; --muted:#aa9fa0; --line:#352d2e; --chip:#2a2425;
+  --gold:#ffc861; --gold-soft:#3a2d10; --ok:#5fd39a; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+img{max-width:100%}
+.top{background:var(--brand);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brandrow{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}
+.top h1{font:800 20px/1.1 var(--f-display);margin:0;letter-spacing:.2px}
+.top small{display:block;opacity:.9;font-size:12.5px}
+#installBtn{margin-left:auto;background:#fff;color:var(--brand);border:0;border-radius:10px;padding:8px 12px;font:600 13.5px var(--f-body);cursor:pointer;white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+@media (max-width:620px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tool{border:0;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.14);color:#fff;text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center;font:inherit;min-width:0}
+.tool svg{flex:none}
+.tool b{display:block;font:700 14px var(--f-display)}
+.tool span{display:block;font-size:11.5px;opacity:.85;line-height:1.25}
+.tool[aria-selected="true"]{background:#fff;color:var(--brand)}
+.tool[aria-selected="true"] span{color:#6c6262;opacity:1}
+main{padding-block:16px 40px;display:grid;gap:14px}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:11px 14px;font-size:13.5px}
+.privacy svg{flex:none;margin-top:2px;color:var(--brand)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:860px){.grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+h2{font:700 17px var(--f-display);margin:0;text-wrap:balance}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:9px 13px;font:600 13.5px var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.soft{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+.btn.locked{border-style:dashed;color:var(--muted)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn input{display:none}
+.btn:focus-visible,.tool:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pro{display:inline-flex;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--gold);background:var(--gold-soft);border-radius:99px;padding:2px 7px;text-transform:uppercase;vertical-align:middle}
+.ctrl{display:grid;gap:3px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.ctrl output{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--brand)}
+input[type=text],input[type=tel],input:not([type]),textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+.field{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.check{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.check input{accent-color:var(--brand);width:17px;height:17px}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--fg);font:600 12.5px var(--f-body);padding:7px 10px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.checker{background:repeating-conic-gradient(var(--chip) 0 25%,var(--card) 0 50%) 0 0/18px 18px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;padding:10px;min-height:240px;overflow:hidden}
+.checker canvas,.checker img,.checker .svgbox{max-width:100%;max-height:520px;height:auto;display:block}
+.checker .svgbox{width:100%}
+.svgbox svg{width:100%;height:auto;max-height:520px;display:block}
+.stagec{touch-action:none;cursor:crosshair}
+.sample{background:var(--gold-soft);color:var(--gold);font-size:12.5px;padding:7px 11px;border-radius:10px}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.meta b{color:var(--fg);font-variant-numeric:tabular-nums}
+.progress{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+textarea.out{min-height:260px;font-size:14px;line-height:1.55;resize:vertical}
+.split{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (max-width:460px){.split{grid-template-columns:1fr}}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.prod{border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;background:var(--bg);min-width:0}
+.prod .ph{aspect-ratio:1;border-radius:8px;background:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;position:relative}
+.prod .ph img{width:100%;height:100%;object-fit:contain}
+.prod .ph span{position:absolute;bottom:4px;right:4px;font-size:10.5px;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:99px}
+.prod input{padding:6px 8px;font-size:13px}
+.prod .x{justify-self:end;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pages figure{margin:0;display:grid;gap:6px}
+.pages img{width:100%;border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.15);background:#fff}
+.pages figcaption{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:600;max-width:calc(100% - 32px);z-index:20}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:30}
+.modal .card{max-width:420px;width:100%}
+.prolist{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.faq details{border-top:1px solid var(--line);padding:10px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{color:var(--muted);margin:8px 0 0;font-size:14px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+footer a{color:var(--brand)}
+</style>
+<script src="imagetracer.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brandrow">
+    <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="#D7191F" stroke-width="2.2"/><circle cx="8.5" cy="10" r="2" fill="#D7191F"/><path d="M4 18l5-5 3 3 3-4 5 6" fill="none" stroke="#D7191F" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+    <div><h1>Mi Kit Imagen</h1><small>Quitar fondo · Foto a texto · Vectorizar · Catálogo</small></div>
+    <button id="installBtn" type="button" hidden>Instalar app</button>
+  </div>
+  <div class="tools" role="tablist" aria-label="Herramientas">
+    <button class="tool" role="tab" data-t="fondo" aria-selected="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 20 4"/><circle cx="9" cy="9" r="4"/><path d="M14 20h6v-6"/></svg><div><b>Quitar fondo</b><span>Fotos de producto o perfil</span></div></button>
+    <button class="tool" role="tab" data-t="texto" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg><div><b>Foto a texto</b><span>Copia texto de una foto</span></div></button>
+    <button class="tool" role="tab" data-t="vector" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19C8 8 16 16 19 5"/><rect x="3" y="17" width="4" height="4"/><rect x="17" y="3" width="4" height="4"/></svg><div><b>Vectorizar</b><span>Logo a SVG para estampar</span></div></button>
+    <button class="tool" role="tab" data-t="catalogo" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M13 15h8M13 19h5"/></svg><div><b>Catálogo</b><span>Para WhatsApp e Instagram</span></div></button>
+  </div>
+</div></header>
+
+<div class="in">
+<main>
+  <div class="privacy">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span><b>Tus fotos no salen de tu celular.</b> Todo se procesa en el dispositivo: sin registro, sin marca de agua y sin subir nada.</span>
+  </div>
+
+  <!-- ================= QUITAR FONDO ================= -->
+  <section id="p-fondo" class="grid">
+    <div class="card">
+      <h2>Quitar fondo</h2>
+      <div class="row">
+        <label class="btn primary" for="fIn">Elegir foto<input id="fIn" type="file" accept="image/*"></label>
+        <label class="btn" for="fCam">Tomar foto<input id="fCam" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <p class="hint">Funciona mejor con fondo liso: pared, sábana o cartulina. Toca el fondo en la foto si quedó algo sin borrar.</p>
+      <div class="ctrl"><label for="fTol">Qué tanto borrar <output id="fTolO">40</output></label><input id="fTol" type="range" min="5" max="120" value="40"></div>
+      <div class="ctrl"><label for="fFea">Suavizar borde <output id="fFeaO">1</output></label><input id="fFea" type="range" min="0" max="4" value="1"></div>
+      <div class="ctrl"><label>Herramienta al tocar la foto</label>
+        <div class="seg" id="fMode"><button type="button" data-m="pick" aria-pressed="true">Borrar ese color</button><button type="button" data-m="erase" aria-pressed="false">Pincel borrar</button><button type="button" data-m="restore" aria-pressed="false">Pincel restaurar</button></div>
+      </div>
+      <div class="ctrl"><label for="fBrush">Tamaño del pincel <output id="fBrushO">24</output></label><input id="fBrush" type="range" min="6" max="80" value="24"></div>
+      <div class="ctrl"><label>Fondo al descargar</label>
+        <div class="seg" id="fBg"><button type="button" data-b="none" aria-pressed="true">Transparente</button><button type="button" data-b="#ffffff" aria-pressed="false">Blanco</button><button type="button" data-b="brand" aria-pressed="false">Color</button></div>
+        <input id="fColor" type="color" value="#D7191F" aria-label="Color de fondo" style="width:60px;height:34px;padding:2px" hidden>
+      </div>
+      <div class="row"><button class="btn" id="fReset" type="button">Empezar de nuevo</button><button class="btn locked" type="button" data-pro="IA para fondos difíciles (pelo, fondos con objetos)">IA para fondos difíciles <span class="pro">Pronto</span></button><button class="btn locked" type="button" data-pro="Quitar fondo a varias fotos a la vez">Varias fotos <span class="pro">Pronto</span></button></div>
+    </div>
+    <div class="card">
+      <div class="sample" id="fSample">Foto de ejemplo. Sube la tuya con "Elegir foto".</div>
+      <div class="checker"><canvas id="fCanvas" class="stagec" aria-label="Foto sin fondo"></canvas></div>
+      <div class="meta" id="fMeta"></div>
+      <div class="row">
+        <button class="btn primary" id="fDl" type="button">Descargar PNG</button>
+        <button class="btn soft" id="fToCat" type="button">Usar en catálogo</button>
+        <button class="btn soft" id="fToVec" type="button">Vectorizar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOTO A TEXTO ================= -->
+  <section id="p-texto" class="grid" hidden>
+    <div class="card">
+      <h2>Foto a texto</h2>
+      <div class="row">
+        <label class="btn primary" for="tIn">Elegir foto<input id="tIn" type="file" accept="image/*"></label>
+        <label class="btn" for="tCam">Tomar foto<input id="tCam" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <p class="hint">Fotocopias, libros, tableros, recibos o pantallazos. Toma la foto derecha y con buena luz.</p>
+      <div class="sample" id="tSample">Imagen de ejemplo. Toca "Leer texto" para probar.</div>
+      <div class="checker" style="min-height:160px"><img id="tImg" alt="Foto que se va a leer"></div>
+      <div class="row"><button class="btn primary" id="tGo" type="button">Leer texto</button><button class="btn locked" type="button" data-pro="Leer varias fotos seguidas en un solo documento">Varias fotos en un documento <span class="pro">Pronto</span></button></div>
+      <div id="tProg" hidden><div class="progress"><i id="tBar"></i></div><p class="hint" id="tStat">Preparando…</p></div>
+      <p class="hint">La primera vez carga el lector en español (unos 6 MB). Después funciona sin internet.</p>
+    </div>
+    <div class="card">
+      <h2>Texto</h2>
+      <textarea id="tOut" class="out" placeholder="Aquí aparece el texto. Lo puedes corregir antes de copiarlo."></textarea>
+      <div class="meta" id="tMeta"></div>
+      <div class="row">
+        <button class="btn primary" id="tCopy" type="button">Copiar texto</button>
+        <button class="btn" id="tDl" type="button">Descargar .txt</button>
+        <button class="btn locked" type="button" data-pro="Descargar en Word (.docx)">Word <span class="pro">Pronto</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VECTORIZAR ================= -->
+  <section id="p-vector" class="grid" hidden>
+    <div class="card">
+      <h2>Vectorizar logo o dibujo</h2>
+      <div class="row">
+        <label class="btn primary" for="vIn">Elegir imagen<input id="vIn" type="file" accept="image/*"></label>
+      </div>
+      <p class="hint">Para logos, firmas, letras y dibujos. Una foto de una persona queda como caricatura.</p>
+      <div class="sample" id="vSample">Logo de ejemplo.</div>
+      <div class="checker" style="min-height:160px"><img id="vImg" alt="Imagen original"></div>
+      <div class="ctrl"><label for="vCol">Colores <output id="vColO">4</output></label><input id="vCol" type="range" min="2" max="16" value="4"><p class="hint">Pocos colores = archivo más limpio. Para logos, 2 a 6 colores suele ser suficiente.</p></div>
+      <div class="ctrl"><label for="vDet">Limpiar detalles pequeños <output id="vDetO">8</output></label><input id="vDet" type="range" min="0" max="40" value="8"></div>
+      <label class="check" for="vNoWhite"><input id="vNoWhite" type="checkbox" checked> Quitar el fondo blanco</label>
+      <button class="btn primary" id="vGo" type="button">Vectorizar</button>
+    </div>
+    <div class="card">
+      <h2>Resultado en vector</h2>
+      <div class="checker"><div class="svgbox" id="vOut"></div></div>
+      <div class="meta" id="vMeta"></div>
+      <div class="row">
+        <button class="btn primary" id="vDl" type="button">Descargar SVG</button>
+        <button class="btn locked" type="button" data-pro="Exportar DXF para plotter de corte, láser o bordado">DXF para corte <span class="pro">Pronto</span></button>
+      </div>
+      <p class="hint">El SVG abre en Illustrator, Inkscape, Canva, Corel y en el software de las plotters de vinilo.</p>
+    </div>
+  </section>
+
+  <!-- ================= CATÁLOGO ================= -->
+  <section id="p-catalogo" class="grid" hidden>
+    <div class="card">
+      <h2>Tu negocio</h2>
+      <div class="split">
+        <label class="field">Nombre del negocio<input id="cName" maxlength="40"></label>
+        <label class="field">WhatsApp para pedidos<input id="cWa" type="tel" maxlength="20"></label>
+      </div>
+      <div class="split">
+        <label class="field">Título<input id="cSub" maxlength="50"></label>
+        <label class="field">Color de marca<input id="cColor" type="color" style="height:40px;padding:3px"></label>
+      </div>
+      <div class="ctrl"><label>Formato</label>
+        <div class="seg" id="cFmt"><button type="button" data-f="story" aria-pressed="true">Estado de WhatsApp (4 por imagen)</button><button type="button" data-f="square" aria-pressed="false">Instagram (1 por imagen)</button></div>
+      </div>
+      <div class="row" style="justify-content:space-between"><h2>Productos</h2><label class="btn soft" for="cAdd">+ Agregar con foto<input id="cAdd" type="file" accept="image/*" multiple></label></div>
+      <p class="hint">Toca la foto de un producto para cambiarla. Hasta 24 productos.</p>
+      <div class="sample" id="cSample">Productos de ejemplo. Cámbialos por los tuyos.</div>
+      <div class="thumbs" id="cProds"></div>
+      <input id="cRep" type="file" accept="image/*" hidden>
+    </div>
+    <div class="card">
+      <h2>Tu catálogo</h2>
+      <div class="pages" id="cPages"></div>
+      <div class="row">
+        <button class="btn primary" id="cDlAll" type="button">Descargar imágenes</button>
+        <button class="btn locked" type="button" data-pro="Catálogo en PDF para mandar por WhatsApp o imprimir">PDF <span class="pro">Pronto</span></button>
+      </div>
+      <p class="hint">Las imágenes quedan listas para subir a tus estados, a Instagram o al catálogo de WhatsApp Business. Llevan un "Hecho con Mi Kit" pequeño abajo.</p>
+    </div>
+  </section>
+
+  <!-- ADS:START (la versión de Microsoft Store borra todo lo que hay entre ADS:START y ADS:END) -->
+  <!-- Aquí irán los anuncios de Google AdSense cuando aprueben la cuenta. -->
+  <!-- ADS:END -->
+
+  <div class="card">
+    <div class="row"><span class="pro">Pronto</span><h2>Lo que viene en Mi Kit Imagen</h2></div>
+    <ul class="prolist">
+      <li>Quitar fondo con IA en fotos difíciles y varias fotos a la vez</li>
+      <li>Foto a texto de muchas páginas en un solo Word</li>
+      <li>Exportar vectores a DXF para plotter de corte</li>
+      <li>Catálogo en PDF y más plantillas</li>
+    </ul>
+  </div>
+
+  <section class="card faq">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Es gratis?</summary><p>Sí. Las cuatro herramientas son gratis, sin registro y sin marca de agua en tus fotos.</p></details>
+    <details><summary>¿Mis fotos se suben a internet?</summary><p>No. Todo se procesa en tu celular o computador y nada se envía a un servidor.</p></details>
+    <details><summary>¿Cómo quito el fondo de una foto de producto?</summary><p>Toma la foto sobre una pared o cartulina lisa, súbela en «Quitar fondo» y ajusta «Qué tanto borrar». Si quedó un pedazo, tócalo en la foto o usa el pincel. Descarga en PNG transparente o con fondo blanco.</p></details>
+    <details><summary>¿Funciona sin internet?</summary><p>Sí. Instala la app con el botón «Instalar app». La lectura de texto necesita internet solo la primera vez, para cargar el lector en español.</p></details>
+  </section>
+</main>
+</div>
+<footer>Mi Kit Imagen · parte de <a href="https://mi-kit.app/">Mi Kit</a> · <a href="privacidad.html">Política de privacidad</a></footer>
+
+<div class="modal" id="proModal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="proT">
+    <div class="row"><span class="pro">Pronto</span><h2 id="proT">Muy pronto</h2></div>
+    <p style="margin:0" id="proMsg"></p>
+    <button class="btn primary" id="proClose" type="button">Entendido</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const toastEl=$('toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,3000)}
+function showPro(name){$('proMsg').textContent='"'+name+'" llega muy pronto a Mi Kit Imagen. Lo de hoy (quitar fondo, foto a texto, vectorizar y catálogo) es gratis y sin marca de agua.';$('proModal').hidden=false}
+$('proClose').onclick=()=>$('proModal').hidden=true;
+$('proModal').onclick=e=>{if(e.target.id==='proModal')$('proModal').hidden=true};
+document.querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>showPro(b.dataset.pro));
+const money=n=>'$'+Math.round(n||0).toLocaleString('es-CO');
+const MAXP=24;
+
+/* ---------- descargas ---------- */
+function save(name,blob){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+const canvasBlob=(c,type='image/png',q)=>new Promise(r=>c.toBlob(r,type,q));
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function fileToImg(f){return loadImg(URL.createObjectURL(f))}
+
+/* ---------- pestañas ---------- */
+const TOOLS=['fondo','texto','vector','catalogo'];
+function show(t){TOOLS.forEach(k=>{$('p-'+k).hidden=k!==t;document.querySelector('[data-t="'+k+'"]').setAttribute('aria-selected',k===t)});if(t==='vector'&&!V.done)vectorize();if(t==='catalogo')renderCatalog()}
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+/* ---------- ejemplos dibujados ---------- */
+function mk(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c}
+function wallBg(x,w,h,a='#eceef0',b='#d6dade'){const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h)}
+function drawMug(x,w,h,col){
+  x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.ellipse(w*.47,h*.82,w*.26,h*.04,0,0,7);x.fill();
+  x.strokeStyle=col;x.lineWidth=w*.05;x.beginPath();x.ellipse(w*.7,h*.52,w*.1,h*.13,0,-1.6,1.6);x.stroke();
+  x.fillStyle=col;x.beginPath();x.moveTo(w*.25,h*.28);x.lineTo(w*.69,h*.28);x.lineTo(w*.66,h*.8);x.quadraticCurveTo(w*.47,h*.86,w*.28,h*.8);x.closePath();x.fill();
+  x.fillStyle='#fff';x.font='bold '+w*.07+'px Outfit,sans-serif';x.textAlign='center';x.fillText('LLANO',w*.47,h*.55);
+}
+function drawShirt(x,w,h,col){
+  x.fillStyle=col;x.beginPath();x.moveTo(w*.35,h*.18);x.quadraticCurveTo(w*.5,h*.28,w*.65,h*.18);x.lineTo(w*.88,h*.3);x.lineTo(w*.8,h*.45);x.lineTo(w*.7,h*.4);x.lineTo(w*.7,h*.85);x.lineTo(w*.3,h*.85);x.lineTo(w*.3,h*.4);x.lineTo(w*.2,h*.45);x.lineTo(w*.12,h*.3);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.9)';x.font='bold '+w*.06+'px Outfit,sans-serif';x.textAlign='center';x.fillText('META',w*.5,h*.55);
+}
+function drawCap(x,w,h,col){
+  x.fillStyle=col;x.beginPath();x.arc(w*.5,h*.6,w*.25,Math.PI,0);x.fill();
+  x.beginPath();x.ellipse(w*.62,h*.6,w*.24,h*.05,0,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(w*.5,h*.45,w*.05,0,7);x.fill();
+}
+function drawBottle(x,w,h,col){
+  x.fillStyle='#9aa3ad';x.fillRect(w*.43,h*.12,w*.14,h*.1);
+  x.fillStyle=col;x.beginPath();x.roundRect(w*.36,h*.2,w*.28,h*.64,w*.06);x.fill();
+  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(w*.36,h*.45,w*.28,h*.12);
+  x.fillStyle=col;x.font='bold '+w*.045+'px Outfit,sans-serif';x.textAlign='center';x.fillText('500 ml',w*.5,h*.53);
+}
+const sampleProduct=(fn,col,bg)=>mk(600,600,(x,w,h)=>{x.fillStyle=bg||'#ffffff';x.fillRect(0,0,w,h);fn(x,w,h,col)});
+
+/* =============== QUITAR FONDO =============== */
+const F={src:null,data:null,mask:null,w:0,h:0,mode:'pick',bg:'none',extra:[]};
+const fc=$('fCanvas'),fx=fc.getContext('2d',{willReadFrequently:true});
+function setFondoImage(img,isSample){
+  const max=1400,s=Math.min(1,max/Math.max(img.width,img.height));
+  F.w=Math.round(img.width*s);F.h=Math.round(img.height*s);
+  const c=mk(F.w,F.h,x=>x.drawImage(img,0,0,F.w,F.h));F.src=c;F.data=c.getContext('2d').getImageData(0,0,F.w,F.h).data;F.extra=[];
+  fc.width=F.w;fc.height=F.h;$('fSample').hidden=!isSample;computeMask();
+}
+function dist(d,i,r,g,b){const dr=d[i]-r,dg=d[i+1]-g,db=d[i+2]-b;return Math.sqrt(dr*dr*.3+dg*dg*.59+db*db*.11)*1.6}
+function computeMask(){
+  const {w,h,data:d}=F,tol=+$('fTol').value,N=w*h;
+  const refs=[];const pts=[[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[w>>1,h-1],[0,h>>1],[w-1,h>>1],[w>>2,0],[3*w>>2,0],[0,h>>2],[w-1,h>>2]];
+  pts.forEach(([px,py])=>{const i=(py*w+px)*4;refs.push([d[i],d[i+1],d[i+2]])});
+  F.extra.forEach(c=>refs.push(c));
+  const isBg=new Uint8Array(N);
+  for(let p=0;p<N;p++){const i=p*4;for(const r of refs){if(dist(d,i,r[0],r[1],r[2])<tol){isBg[p]=1;break}}}
+  const seen=new Uint8Array(N),q=new Int32Array(N);let qh=0,qt=0;
+  const push=p=>{if(!seen[p]&&isBg[p]){seen[p]=1;q[qt++]=p}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+  F.extra.forEach(c=>{if(c.seed!=null)push(c.seed)});
+  while(qh<qt){const p=q[qh++],x=p%w;if(x>0)push(p-1);if(x<w-1)push(p+1);if(p>=w)push(p-w);if(p<N-w)push(p+w)}
+  let m=new Uint8ClampedArray(N);for(let p=0;p<N;p++)m[p]=seen[p]?0:255;
+  const fe=+$('fFea').value;if(fe>0)m=blurMask(m,w,h,fe);
+  F.mask=m;F.brush=new Int16Array(N);renderFondo();
+}
+function blurMask(m,w,h,r){const o=new Uint8ClampedArray(m.length),t=new Float32Array(m.length);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,n=0;for(let k=-r;k<=r;k++){const xx=x+k;if(xx>=0&&xx<w){s+=m[y*w+xx];n++}}t[y*w+x]=s/n}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,n=0;for(let k=-r;k<=r;k++){const yy=y+k;if(yy>=0&&yy<h){s+=t[yy*w+x];n++}}o[y*w+x]=s/n}
+  return o}
+function alphaAt(p){const b=F.brush[p];return b>0?255:b<0?0:F.mask[p]}
+function renderFondo(){
+  const {w,h,data:d}=F,img=fx.createImageData(w,h),o=img.data;
+  for(let p=0,i=0;p<w*h;p++,i+=4){o[i]=d[i];o[i+1]=d[i+1];o[i+2]=d[i+2];o[i+3]=alphaAt(p)}
+  fx.putImageData(img,0,0);
+  let kept=0;for(let p=0;p<w*h;p++)if(alphaAt(p)>128)kept++;
+  $('fMeta').innerHTML=`<span>Tamaño: <b>${w} × ${h} px</b></span><span>Se quitó: <b>${Math.round(100-kept/(w*h)*100)} %</b> de la imagen</span>`;
+}
+function fondoOutput(bgOverride){
+  const bg=bgOverride||(F.bg==='brand'?$('fColor').value:F.bg);
+  return mk(F.w,F.h,x=>{if(bg!=='none'){x.fillStyle=bg;x.fillRect(0,0,F.w,F.h)}x.drawImage(fc,0,0)});
+}
+['fTol','fFea'].forEach(id=>$(id).oninput=e=>{$(id+'O').textContent=e.target.value;clearTimeout(F.t);F.t=setTimeout(computeMask,120)});
+$('fBrush').oninput=e=>$('fBrushO').textContent=e.target.value;
+$('fMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.mode=b.dataset.m;[...$('fMode').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('fBg').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.bg=b.dataset.b;[...$('fBg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('fColor').hidden=F.bg!=='brand'};
+function canvasPt(e){const r=fc.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*F.w),Math.floor((e.clientY-r.top)/r.height*F.h),F.w/r.width]}
+let painting=false;
+function paint(e){const [x,y,sc]=canvasPt(e),rad=Math.round(+$('fBrush').value*sc/2),v=F.mode==='erase'?-1:1;
+  for(let yy=Math.max(0,y-rad);yy<Math.min(F.h,y+rad);yy++)for(let xx=Math.max(0,x-rad);xx<Math.min(F.w,x+rad);xx++){if((xx-x)**2+(yy-y)**2<=rad*rad)F.brush[yy*F.w+xx]=v}
+  renderFondo()}
+fc.addEventListener('pointerdown',e=>{
+  if(F.mode==='pick'){const [x,y]=canvasPt(e);if(x<0||y<0||x>=F.w||y>=F.h)return;const i=(y*F.w+x)*4,c=[F.data[i],F.data[i+1],F.data[i+2]];c.seed=y*F.w+x;F.extra.push(c);computeMask();toast('Listo, se borró ese color');return}
+  painting=true;fc.setPointerCapture(e.pointerId);paint(e)});
+fc.addEventListener('pointermove',e=>{if(painting)paint(e)});
+['pointerup','pointercancel'].forEach(t=>fc.addEventListener(t,()=>painting=false));
+$('fReset').onclick=()=>{F.extra=[];computeMask()};
+async function fondoFile(f){if(!f)return;try{setFondoImage(await fileToImg(f),false);toast('Foto cargada')}catch(e){toast('No se pudo abrir esa imagen. Prueba con JPG o PNG.')}}
+$('fIn').onchange=e=>fondoFile(e.target.files[0]);$('fCam').onchange=e=>fondoFile(e.target.files[0]);
+$('fDl').onclick=async()=>save('sin-fondo.png',await canvasBlob(fondoOutput()));
+$('fToCat').onclick=async()=>{const c=fondoOutput('#ffffff');if(C.prods.length>=MAXP)return toast('Máximo '+MAXP+' productos');C.sample=false;C.prods.push({name:'Producto nuevo',price:0,img:await loadImg(c.toDataURL('image/jpeg',.9))});renderProds();show('catalogo');toast('Agregado al catálogo. Ponle nombre y precio.')};
+$('fToVec').onclick=async()=>{const c=fondoOutput('#ffffff');await setVecImage(await loadImg(c.toDataURL('image/png')),false);show('vector');vectorize()};
+
+/* =============== FOTO A TEXTO =============== */
+const T={img:null,worker:null};
+function sampleTextImage(){return mk(1100,760,(x,w,h)=>{
+  x.fillStyle='#f4f1ea';x.fillRect(0,0,w,h);x.fillStyle='#1d1d1d';x.textAlign='left';
+  x.font='bold 40px Georgia,serif';x.fillText('Capítulo 3. El ciclo contable',70,100);
+  x.font='29px Georgia,serif';
+  const lines=['El ciclo contable es el conjunto de pasos que sigue','una empresa para registrar sus operaciones, desde','el documento soporte hasta los estados financieros.','','1. Identificar y analizar las transacciones.','2. Registrar los asientos en el libro diario.','3. Trasladar los saldos al libro mayor.','4. Preparar el balance de prueba y los ajustes.','5. Elaborar los estados financieros del periodo.'];
+  lines.forEach((l,i)=>x.fillText(l,70,175+i*58));
+})}
+async function setTextImage(src,isSample){$('tImg').src=src;T.img=src;$('tSample').hidden=!isSample}
+async function textFile(f){if(!f)return;setTextImage(URL.createObjectURL(f),false);$('tOut').value='';$('tMeta').textContent='';toast('Foto cargada. Toca "Leer texto".')}
+$('tIn').onchange=e=>textFile(e.target.files[0]);$('tCam').onchange=e=>textFile(e.target.files[0]);
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const abs=p=>new URL(p,location.href).href;
+async function getWorker(){
+  if(T.worker)return T.worker;
+  if(!window.Tesseract)await loadScript('tess/tesseract.min.js');
+  T.worker=await Tesseract.createWorker('spa',1,{
+    workerPath:abs('tess/worker.min.js'),corePath:abs('tess/core/'),langPath:abs('tess/lang'),
+    workerBlobURL:false,cacheMethod:'write',gzip:true,
+    logger:m=>{const pct=Math.round((m.progress||0)*100);$('tBar').style.width=pct+'%';
+      const names={'loading tesseract core':'Cargando el lector','initializing tesseract':'Iniciando','loading language traineddata':'Cargando español','initializing api':'Casi listo','recognizing text':'Leyendo texto'};
+      $('tStat').textContent=(names[m.status]||m.status)+' · '+pct+' %'}
+  });
+  return T.worker;
+}
+async function prepImage(src){const im=await loadImg(src);const s=Math.min(2.2,Math.max(1,1600/Math.max(im.width,im.height)));
+  return mk(Math.round(im.width*s),Math.round(im.height*s),(x,w,h)=>{x.filter='grayscale(1) contrast(1.25)';x.drawImage(im,0,0,w,h)})}
+$('tGo').onclick=async()=>{
+  const b=$('tGo');b.disabled=true;$('tProg').hidden=false;$('tBar').style.width='0';$('tStat').textContent='Preparando…';
+  const t0=performance.now();
+  try{const w=await getWorker();const c=await prepImage(T.img);const {data}=await w.recognize(c);
+    const txt=data.text.replace(/\n{3,}/g,'\n\n').trim();$('tOut').value=txt;
+    const words=txt?txt.split(/\s+/).length:0;
+    $('tMeta').innerHTML=`<span>Palabras: <b>${words}</b></span><span>Confianza: <b>${Math.round(data.confidence)} %</b></span><span>Tiempo: <b>${((performance.now()-t0)/1000).toFixed(1)} s</b></span>`;
+    $('tStat').textContent='Listo. Revisa el texto y corrige lo que haga falta.';$('tBar').style.width='100%';
+  }catch(e){console.error(e);$('tStat').textContent='No se pudo cargar el lector. Revisa tu conexión la primera vez y vuelve a intentar.'}
+  b.disabled=false;
+};
+$('tCopy').onclick=()=>{const v=$('tOut').value;if(!v)return toast('Todavía no hay texto');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>toast('Texto copiado'),()=>{$('tOut').select();toast('Selecciona y copia con el menú')})}else{$('tOut').select();toast('Selecciona y copia con el menú')}};
+$('tDl').onclick=()=>{const v=$('tOut').value;if(!v)return toast('Todavía no hay texto');save('texto-de-foto.txt',new Blob([v],{type:'text/plain'}))};
+
+/* =============== VECTORIZAR =============== */
+const V={img:null,done:false,svg:''};
+function sampleLogo(){return mk(600,600,(x,w,h)=>{
+  x.fillStyle='#fff';x.fillRect(0,0,w,h);
+  x.fillStyle='#D7191F';x.beginPath();x.arc(300,270,200,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(300,270,160,0,7);x.fill();
+  x.fillStyle='#2a1a12';x.beginPath();x.moveTo(220,210);x.lineTo(380,210);x.lineTo(365,330);x.quadraticCurveTo(300,350,235,330);x.closePath();x.fill();
+  x.strokeStyle='#2a1a12';x.lineWidth=16;x.beginPath();x.arc(388,262,34,-1.3,1.3);x.stroke();
+  x.strokeStyle='#D7191F';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(270,190);x.quadraticCurveTo(255,165,275,140);x.moveTo(320,190);x.quadraticCurveTo(305,160,325,130);x.stroke();
+  x.fillStyle='#2a1a12';x.font='800 64px Outfit,Arial Black,sans-serif';x.textAlign='center';x.fillText('CAFÉ LLANERO',300,540);
+})}
+async function setVecImage(img,isSample){V.img=img;$('vImg').src=img.src||img.toDataURL();$('vSample').hidden=!isSample;V.done=false}
+function vectorize(){
+  if(!window.ImageTracer){$('vOut').innerHTML='<p class="hint">No se cargó el vectorizador. Recarga la página.</p>';return}
+  const n=+$('vCol').value,det=+$('vDet').value,im=V.img;if(!im)return;
+  const s=Math.min(1,900/Math.max(im.width,im.height)),W=Math.round(im.width*s),H=Math.round(im.height*s);
+  const c=mk(W,H,x=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H)});
+  const imgd=c.getContext('2d').getImageData(0,0,W,H);
+  const t0=performance.now();
+  let svg=ImageTracer.imagedataToSVG(imgd,{numberofcolors:n,colorsampling:2,colorquantcycles:3,ltres:1,qtres:1,pathomit:det,blurradius:n<=4?1:0,strokewidth:0,roundcoords:1,viewbox:true,linefilter:true});
+  if($('vNoWhite').checked)svg=svg.replace(/<path[^>]*fill="rgb\((\d+),(\d+),(\d+)\)"[^>]*\/>/g,(m,r,g,b)=>(+r>232&&+g>232&&+b>232)?'':m);
+  V.svg=svg;V.done=true;$('vOut').innerHTML=svg;
+  const paths=(svg.match(/<path/g)||[]).length;
+  $('vMeta').innerHTML=`<span>Formas: <b>${paths}</b></span><span>Colores: <b>${n}</b></span><span>Peso: <b>${Math.max(1,Math.round(svg.length/1024))} KB</b></span><span>Tiempo: <b>${((performance.now()-t0)/1000).toFixed(1)} s</b></span>`;
+}
+$('vCol').oninput=e=>{$('vColO').textContent=e.target.value};
+$('vDet').oninput=e=>$('vDetO').textContent=e.target.value;
+$('vGo').onclick=()=>{$('vOut').innerHTML='<p class="hint">Vectorizando…</p>';setTimeout(vectorize,30)};
+$('vNoWhite').onchange=vectorize;
+$('vIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await setVecImage(await fileToImg(f),false);vectorize()}catch(err){toast('No se pudo abrir esa imagen')}};
+$('vDl').onclick=()=>{if(!V.svg)return toast('Primero toca "Vectorizar"');save('logo-vector.svg',new Blob([V.svg],{type:'image/svg+xml'}))};
+
+/* =============== CATÁLOGO =============== */
+const C={name:'Variedades Cumaral',wa:'310 555 0123',sub:'Catálogo de diciembre',color:'#D7191F',fmt:'story',prods:[],sample:true,pages:[]};
+function renderProds(){
+  const box=$('cProds');box.innerHTML='';$('cSample').hidden=!C.sample;
+  C.prods.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='prod';
+    d.innerHTML=`<div class="ph" title="Cambiar foto"><img alt=""><span>Cambiar</span></div><input aria-label="Nombre" maxlength="40" placeholder="Nombre"><input aria-label="Precio" inputmode="numeric" placeholder="Precio"><input aria-label="Detalle" maxlength="50" placeholder="Detalle (talla, color…)"><button class="x" type="button">Quitar</button>`;
+    d.querySelector('img').src=p.img.src;
+    const [n,pr,de]=d.querySelectorAll('input');n.value=p.name;pr.value=p.price?Number(p.price).toLocaleString('es-CO'):'';de.value=p.desc||'';
+    n.oninput=()=>{p.name=n.value;C.sample=false;queue()};
+    pr.oninput=()=>{const v=pr.value.replace(/\D/g,'').slice(0,9);p.price=+v;pr.value=v?Number(v).toLocaleString('es-CO'):'';C.sample=false;queue()};
+    de.oninput=()=>{p.desc=de.value;C.sample=false;queue()};
+    d.querySelector('.ph').onclick=()=>{C.rep=i;$('cRep').click()};
+    d.querySelector('.x').onclick=()=>{C.prods.splice(i,1);renderProds()};
+    box.appendChild(d)});
+  renderCatalog();
+}
+let qt;function queue(){clearTimeout(qt);qt=setTimeout(renderCatalog,250)}
+$('cRep').onchange=async e=>{const f=e.target.files[0];if(!f)return;C.prods[C.rep].img=await fileToImg(f);C.sample=false;e.target.value='';renderProds()};
+$('cAdd').onchange=async e=>{if(C.sample){C.prods=[];C.sample=false}for(const f of e.target.files){if(C.prods.length>=MAXP){toast('Máximo '+MAXP+' productos');break}C.prods.push({name:f.name.replace(/\.[^.]+$/,'').slice(0,40),price:0,desc:'',img:await fileToImg(f)})}e.target.value='';renderProds()};
+['cName','cWa','cSub','cColor'].forEach(id=>{$(id).oninput=e=>{C[{cName:'name',cWa:'wa',cSub:'sub',cColor:'color'}[id]]=e.target.value;queue()}});
+$('cFmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.fmt=b.dataset.f;[...$('cFmt').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderCatalog()};
+function wrap(x,t,maxW){const words=String(t||'').split(' ');const lines=[];let l='';for(const w of words){const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW&&l){lines.push(l);l=w}else l=tt}if(l)lines.push(l);return lines}
+function fitImg(x,img,X,Y,W,H){const s=Math.min(W/img.width,H/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,X+(W-w)/2,Y+(H-h)/2,w,h)}
+function roundRect(x,X,Y,W,H,r){x.beginPath();x.roundRect(X,Y,W,H,r)}
+function header(x,W,top){
+  x.fillStyle=C.color;x.fillRect(0,0,W,top);
+  x.fillStyle='#fff';x.textAlign='left';x.font='800 64px Outfit,sans-serif';
+  const nm=wrap(x,C.name||'Mi negocio',W-120);x.fillText(nm[0],60,top*.52);
+  x.font='500 34px Inter,sans-serif';x.globalAlpha=.9;x.fillText(C.sub||'',60,top*.52+56);x.globalAlpha=1;
+}
+function footer(x,W,H,pi,total){
+  x.fillStyle='#1d1a1a';x.fillRect(0,H-150,W,150);
+  x.fillStyle='#fff';x.textAlign='left';x.font='600 30px Inter,sans-serif';x.fillText('Pide por WhatsApp',60,H-92);
+  x.font='800 46px Outfit,sans-serif';x.fillText(C.wa||'',60,H-40);
+  x.textAlign='right';x.font='500 24px Inter,sans-serif';x.globalAlpha=.75;x.fillText((total>1?(pi+1)+'/'+total+' · ':'')+'Hecho con Mi Kit',W-60,H-46);x.globalAlpha=1;
+}
+function productCard(x,p,X,Y,W,H){
+  x.fillStyle='#ffffff';x.shadowColor='rgba(0,0,0,.10)';x.shadowBlur=24;x.shadowOffsetY=6;roundRect(x,X,Y,W,H,28);x.fill();x.shadowColor='transparent';
+  const imgH=H*.62;x.save();roundRect(x,X+16,Y+16,W-32,imgH,20);x.clip();x.fillStyle='#f4f4f4';x.fillRect(X+16,Y+16,W-32,imgH);fitImg(x,p.img,X+24,Y+24,W-48,imgH-16);x.restore();
+  x.textAlign='left';x.fillStyle='#1d1a1a';x.font='700 '+Math.round(W*.075)+'px Outfit,sans-serif';
+  const nl=wrap(x,p.name||'Producto',W-48).slice(0,2);nl.forEach((l,i)=>x.fillText(l,X+24,Y+imgH+70+i*Math.round(W*.085)));
+  const after=Y+imgH+70+nl.length*Math.round(W*.085);
+  if(p.desc){x.fillStyle='#6c6262';x.font='500 '+Math.round(W*.05)+'px Inter,sans-serif';x.fillText(wrap(x,p.desc,W-48)[0],X+24,after-4)}
+  x.fillStyle=C.color;x.font='800 '+Math.round(W*.095)+'px Outfit,sans-serif';x.fillText(p.price?money(p.price):'Consultar',X+24,Y+H-30);
+}
+function renderCatalog(){
+  const box=$('cPages');C.pages=[];
+  if(!C.prods.length){box.innerHTML='<p class="hint">Agrega productos para ver tu catálogo.</p>';return}
+  const per=C.fmt==='story'?4:1,total=Math.ceil(C.prods.length/per),W=1080,H=C.fmt==='story'?1920:1350;
+  for(let pi=0;pi<total;pi++){
+    const items=C.prods.slice(pi*per,pi*per+per);
+    const c=mk(W,H,x=>{
+      x.fillStyle='#f6f3f1';x.fillRect(0,0,W,H);
+      const top=C.fmt==='story'?260:220;header(x,W,top);footer(x,W,H,pi,total);
+      const area={X:50,Y:top+40,W:W-100,H:H-top-150-80};
+      if(per===4){const g=30,cw=(area.W-g)/2,ch=(area.H-g)/2;items.forEach((p,k)=>productCard(x,p,area.X+(k%2)*(cw+g),area.Y+Math.floor(k/2)*(ch+g),cw,ch))}
+      else productCard(x,items[0],area.X+90,area.Y,area.W-180,area.H);
+    });
+    C.pages.push(c);
+  }
+  box.innerHTML=C.pages.map((c,i)=>`<figure><img alt="Página ${i+1} del catálogo" src="${c.toDataURL('image/jpeg',.82)}"><figcaption><span>Imagen ${i+1} de ${total}</span><button class="btn" style="padding:5px 9px;font-size:12px" type="button" data-p="${i}">Descargar</button></figcaption></figure>`).join('');
+  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>save(fileBase()+'-'+(+b.dataset.p+1)+'.jpg',await canvasBlob(C.pages[+b.dataset.p],'image/jpeg',.92)));
+}
+const fileBase=()=>'catalogo-'+(C.name||'negocio').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('cDlAll').onclick=async()=>{for(let i=0;i<C.pages.length;i++){save(fileBase()+'-'+(i+1)+'.jpg',await canvasBlob(C.pages[i],'image/jpeg',.92));await new Promise(r=>setTimeout(r,400))}};
+
+/* ---------- instalar y sin internet ---------- */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('installBtn').hidden=true};
+window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;toast('¡App instalada!')});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- arranque con ejemplos ---------- */
+async function boot(){
+  if(document.fonts&&document.fonts.ready){try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}}
+  const prod=mk(900,1000,(x,w,h)=>{wallBg(x,w,h);drawMug(x,w,h,'#D7191F')});
+  setFondoImage(await loadImg(prod.toDataURL('image/jpeg',.92)),true);
+  setTextImage(sampleTextImage().toDataURL('image/jpeg',.9),true);
+  await setVecImage(await loadImg(sampleLogo().toDataURL('image/png')),true);
+  $('cName').value=C.name;$('cWa').value=C.wa;$('cSub').value=C.sub;$('cColor').value=C.color;
+  const defs=[['Mug personalizado',25000,'Con tu foto o frase',drawMug,'#D7191F'],['Camiseta Llanera',45000,'Tallas S a XL',drawShirt,'#1f5fa8'],['Gorra bordada',35000,'Ajustable',drawCap,'#2c7a4b'],['Termo 500 ml',38000,'Acero, frío y caliente',drawBottle,'#3b3b3b'],['Camiseta niño',32000,'Tallas 4 a 14',drawShirt,'#e08a1e']];
+  for(const [n,p,d,fn,col] of defs)C.prods.push({name:n,price:p,desc:d,img:await loadImg(sampleProduct(fn,col).toDataURL('image/jpeg',.9))});
+  C.sample=true;renderProds();
+}
+boot();
+})();
+</script>
+</body>
+</html>
