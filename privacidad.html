@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidad — Mi Kit</title>
+  <meta name="description" content="Cómo trata Mi Kit tus datos: tus archivos se procesan en tu dispositivo, qué cookies usan los anuncios y cómo contactarnos.">
+  <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/privacidad.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Política de privacidad — Mi Kit">
+  <meta property="og:description" content="Cómo trata Mi Kit tus datos: tus archivos se procesan en tu dispositivo, qué cookies usan los anuncios y cómo contactarnos.">
+  <meta property="og:url" content="https://mi-kit.app/privacidad.html">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://mi-kit.app/privacidad.html","name":"Política de privacidad de Mi Kit"}</script>
+  <style>
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8E0000;
+      --rojo-suave: #FDECEA;
+      --texto: #1F1F1F;
+      --gris: #5F6368;
+      --borde: #E6E6E6;
+      --fondo: #FAFAFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      max-width: 1080px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .marca .sello {
+      width: 36px; height: 36px; display: block;
+    }
+    .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
+    .barra nav a:hover { color: var(--rojo); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+      color: #fff; text-align: center;
+      padding: 72px 20px 80px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto 28px; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--rojo);
+      font-weight: 700; padding: 12px 26px; border-radius: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .titulo-seccion { text-align: center; margin-bottom: 36px; }
+    .titulo-seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
+    .titulo-seccion p { color: var(--gris); }
+
+    .apps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .app {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .app:hover { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(198,40,40,.10); }
+    .app .icono {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--rojo-suave); color: var(--rojo);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .app .icono svg { width: 28px; height: 28px; }
+    .app h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .app p { color: var(--gris); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+    .app .accion {
+      align-self: flex-start; font-weight: 600; font-size: .95rem;
+      padding: 9px 18px; border-radius: 8px;
+      background: var(--rojo); color: #fff;
+    }
+    .app .accion:hover { background: var(--rojo-oscuro); }
+    .app.pronto .accion { background: #EEE; color: var(--gris); pointer-events: none; }
+    .etiqueta {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      color: var(--rojo); background: var(--rojo-suave);
+      padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+
+    .por-que {
+      display: grid; gap: 20px; margin-top: 64px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .por-que div { text-align: center; padding: 10px; }
+    .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .por-que p { color: var(--gris); font-size: .95rem; }
+
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
+    footer {
+      background: #fff; border-top: 1px solid var(--borde);
+      text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
+    }
+    footer a { color: var(--rojo); font-weight: 600; }
+    footer .redes { margin-bottom: 8px; }
+
+    @media (max-width: 560px) {
+      .barra nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style>
+<style>
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+  .doc h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin-bottom:8px}
+  .doc .lead{color:var(--gris);font-size:1.05rem;margin-bottom:26px}
+  .doc h2{font-size:1.25rem;margin:28px 0 8px}
+  .doc p,.doc li{margin-bottom:10px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--rojo);font-weight:600}
+  .caja-contacto{background:var(--rojo-suave);border-radius:14px;padding:18px 20px;margin-top:10px}
+  footer nav{margin-top:8px}
+  footer nav a{margin:0 8px}
+</style>
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img class="sello" src="/logo.svg" alt="" width="36" height="36">Mi Kit</a>
+      <nav><a href="/#apps">Apps</a><a href="/#guias">Guías</a><a href="/sobre.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>Política de privacidad</h1>
+    <p class="lead">Última actualización: 7 de diciembre de 2026.</p>
+
+    <h2>Este sitio</h2>
+    <p>mi-kit.app es la página principal de Mi Kit. Desde aquí puedes conocer nuestras apps y guías. Este sitio no te pide registro ni recoge tu nombre, correo o teléfono.</p>
+
+    <h2>Tus archivos en las apps</h2>
+    <p>Las apps de Mi Kit procesan tus documentos, fotos y audios dentro de tu propio dispositivo. No se suben, no se guardan ni se envían a nuestros servidores. Lo que guardas en una app (por ejemplo, tu hoja de vida o los movimientos de tu caja) queda en el almacenamiento del navegador de tu dispositivo.</p>
+
+    <h2>Anuncios y cookies</h2>
+    <p>Este sitio y las versiones web de las apps muestran anuncios de Google AdSense. Google y sus socios pueden usar cookies o tecnologías similares para mostrar anuncios según tus visitas a este y otros sitios, y para medir su rendimiento. Puedes desactivar los anuncios personalizados en la <a href="https://adssettings.google.com/" target="_blank" rel="noopener">configuración de anuncios de Google</a> y conocer más en <a href="https://policies.google.com/technologies/ads?hl=es" target="_blank" rel="noopener">cómo usa Google las cookies en la publicidad</a>. También puedes bloquear o borrar las cookies desde tu navegador.</p>
+
+    <h2>Pagos (Mi Kit Pro)</h2>
+    <p>Si compras Mi Kit Pro, el pago se hace en la página de Wompi, no dentro de las apps. Wompi procesa tus datos de pago según su propia política; nosotros no vemos ni guardamos los datos de tu tarjeta o cuenta.</p>
+
+    <h2>Políticas de cada app</h2>
+    <p>Cada app tiene su propia política con los detalles de lo que hace: <a href="https://pdf.mi-kit.app/privacidad.html">PDF</a>, <a href="https://cv.mi-kit.app/privacidad.html">Hoja de Vida</a>, <a href="https://foto.mi-kit.app/privacidad.html">Foto Documento</a>, <a href="https://caja.mi-kit.app/privacidad.html">Caja</a>, <a href="https://imagen.mi-kit.app/privacidad.html">Imagen</a> y <a href="https://audio.mi-kit.app/privacidad.html">Audio</a>.</p>
+
+    <h2>Contacto</h2>
+    <p>Si tienes preguntas sobre esta política, escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a>.</p>
+  </main>
+
+  <footer>
+    <div>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a></div>
+    <nav><a href="/sobre.html">Sobre Mi Kit</a> · <a href="/sobre.html#contacto">Contacto</a> · <a href="/privacidad.html">Privacidad</a></nav>
+    <div style="margin-top:8px">© <span id="anio"></span> Mi Kit.</div>
+  </footer>
+  <script>document.getElementById("anio").textContent=new Date().getFullYear();</script>
+</body>
+</html>
