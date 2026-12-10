@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo llevar el control de inventario de un negocio pequeño | Mi Kit</title>
+  <meta name="description" content="Guía práctica para controlar el inventario de una tienda o emprendimiento: registrar entradas y salidas, hacer conteos físicos, definir stock mínimo y detectar faltantes.">
+  <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/guias/control-de-inventario.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo llevar el control de inventario de un negocio pequeño | Mi Kit">
+  <meta property="og:description" content="Guía práctica para controlar el inventario de una tienda o emprendimiento: registrar entradas y salidas, hacer conteos físicos, definir stock mínimo y detectar faltantes.">
+  <meta property="og:url" content="https://mi-kit.app/guias/control-de-inventario.html">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo llevar el control de inventario de un negocio pequeño", "description": "Guía práctica para controlar el inventario de una tienda o emprendimiento: registrar entradas y salidas, hacer conteos físicos, definir stock mínimo y detectar faltantes.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Jhosed Beltrán", "url": "https://mi-kit.app/sobre.html"}, "publisher": {"@type": "Organization", "name": "Mi Kit", "url": "https://mi-kit.app/", "logo": {"@type": "ImageObject", "url": "https://mi-kit.app/icon-512.png"}}, "mainEntityOfPage": "https://mi-kit.app/guias/control-de-inventario.html", "inLanguage": "es"}</script>
+  <style>
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8E0000;
+      --rojo-suave: #FDECEA;
+      --texto: #1F1F1F;
+      --gris: #5F6368;
+      --borde: #E6E6E6;
+      --fondo: #FAFAFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      max-width: 1080px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .marca .sello {
+      width: 36px; height: 36px; display: block;
+    }
+    .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
+    .barra nav a:hover { color: var(--rojo); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+      color: #fff; text-align: center;
+      padding: 72px 20px 80px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto 28px; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--rojo);
+      font-weight: 700; padding: 12px 26px; border-radius: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .titulo-seccion { text-align: center; margin-bottom: 36px; }
+    .titulo-seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
+    .titulo-seccion p { color: var(--gris); }
+
+    .apps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .app {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .app:hover { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(198,40,40,.10); }
+    .app .icono {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--rojo-suave); color: var(--rojo);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .app .icono svg { width: 28px; height: 28px; }
+    .app h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .app p { color: var(--gris); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+    .app .accion {
+      align-self: flex-start; font-weight: 600; font-size: .95rem;
+      padding: 9px 18px; border-radius: 8px;
+      background: var(--rojo); color: #fff;
+    }
+    .app .accion:hover { background: var(--rojo-oscuro); }
+    .app.pronto .accion { background: #EEE; color: var(--gris); pointer-events: none; }
+    .etiqueta {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      color: var(--rojo); background: var(--rojo-suave);
+      padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+
+    .por-que {
+      display: grid; gap: 20px; margin-top: 64px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .por-que div { text-align: center; padding: 10px; }
+    .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .por-que p { color: var(--gris); font-size: .95rem; }
+
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
+    footer {
+      background: #fff; border-top: 1px solid var(--borde);
+      text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
+    }
+    footer a { color: var(--rojo); font-weight: 600; }
+    footer .redes { margin-bottom: 8px; }
+
+    @media (max-width: 560px) {
+      .barra nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style><style>
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+  .doc h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin-bottom:8px}
+  .doc .lead{color:var(--gris);font-size:1.05rem;margin-bottom:26px}
+  .doc h2{font-size:1.25rem;margin:28px 0 8px}
+  .doc p,.doc li{margin-bottom:10px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--rojo);font-weight:600}
+  .caja-contacto{background:var(--rojo-suave);border-radius:14px;padding:18px 20px;margin-top:10px}
+  footer nav{margin-top:8px}
+  footer nav a{margin:0 8px}
+</style>
+<style>
+  .doc h3{font-size:1.05rem;margin:18px 0 6px}
+  .doc ol{padding-left:22px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:#fff;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--borde);padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:var(--rojo-suave)}
+  .migas{font-size:.88rem;color:var(--gris);margin-bottom:14px}
+  .migas a{color:var(--gris);font-weight:400}
+  .meta{font-size:.88rem;color:var(--gris);margin:2px 0 20px}
+  .apps-rel{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-top:28px}
+  .apps-rel h2{margin-top:0}
+  .lista-guias{list-style:none;padding:0!important}
+  .lista-guias li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .lista-guias li a{font-size:1.05rem}
+  .lista-guias li p{color:var(--gris);margin:6px 0 0;font-size:.95rem}
+</style>
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img class="sello" src="/logo.svg" alt="" width="36" height="36">Mi Kit</a>
+      <nav><a href="/#apps">Apps</a><a href="/guias/">Guías</a><a href="/sobre.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="migas"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
+    <h1>Cómo llevar el control de inventario de un negocio pequeño</h1>
+    <p class="meta">Por <a href="/sobre.html">Jhosed Beltrán</a> · Actualizado el 10 de diciembre de 2026</p>
+    <p class="lead">El inventario es plata quieta en estantes. Si no sabes qué tienes, compras de más lo que no rota, te quedas sin lo que más se vende y no te das cuenta cuando algo se pierde.</p>
+
+<h2>¿Qué es el inventario?</h2>
+<p>Es la mercancía que tiene tu negocio para vender (o los materiales para producir). Controlarlo significa saber en todo momento qué productos hay, cuántas unidades, cuánto te costaron y cuáles se venden más.</p>
+
+<h2>Paso 1: haz una lista de productos</h2>
+<p>Empieza por un listado con todos tus productos. Por cada uno anota:</p>
+<ul>
+<li><strong>Código o referencia:</strong> puede ser un número sencillo que tú inventes (001, 002…). Si un producto tiene tallas o colores, cada combinación lleva su propia referencia.</li>
+<li><strong>Nombre y descripción.</strong></li>
+<li><strong>Costo:</strong> lo que te costó a ti.</li>
+<li><strong>Precio de venta.</strong></li>
+<li><strong>Cantidad actual.</strong></li>
+</ul>
+
+<h2>Paso 2: haz un conteo inicial</h2>
+<p>Cuenta físicamente todo lo que tienes y anota las cantidades. Este será tu punto de partida. Hazlo en un momento sin ventas (antes de abrir o después de cerrar) para que los números no cambien mientras cuentas.</p>
+
+<h2>Paso 3: registra todas las entradas y salidas</h2>
+<p>A partir de ahí, cada movimiento se anota:</p>
+<ul>
+<li><strong>Entradas:</strong> compras a proveedores, devoluciones de clientes.</li>
+<li><strong>Salidas:</strong> ventas, devoluciones a proveedores, productos dañados, vencidos o de consumo propio.</li>
+</ul>
+<p>La cantidad que debería haber es: <strong>inventario inicial + entradas − salidas</strong>.</p>
+<p>El punto clave es que <strong>todo</strong> lo que sale tenga registro, incluso lo que tomas para ti o lo que se dañó. Si no, el inventario nunca va a cuadrar.</p>
+
+<h2>Paso 4: haz conteos físicos periódicos</h2>
+<p>Cada cierto tiempo, compara lo que dicen tus registros con lo que realmente hay en el estante. No hace falta contar todo cada semana:</p>
+<ul>
+<li>Los productos que más se venden o de más valor, cuéntalos con frecuencia (cada semana o cada quince días).</li>
+<li>El resto, una vez al mes o cada trimestre.</li>
+</ul>
+<p>Si hay diferencias, busca la causa: una venta sin registrar, una entrada mal anotada, un producto dañado o una pérdida.</p>
+
+<h2>Paso 5: define un stock mínimo</h2>
+<p>El stock mínimo es la cantidad a partir de la cual debes volver a pedir. Para calcularlo, piensa cuánto vendes por semana y cuánto se demora tu proveedor en entregarte. Si vendes 10 unidades por semana y el proveedor se demora una semana, deberías pedir antes de quedarte con menos de 10 (y un poco más por seguridad).</p>
+
+<h2>Paso 6: mira qué rota y qué no</h2>
+<p>Con tus registros puedes ver qué productos se venden rápido y cuáles llevan meses en el estante. Los que no rotan inmovilizan dinero: considera hacer promociones, combos o dejar de comprarlos.</p>
+
+<h2>Buenas prácticas</h2>
+<ul>
+<li><strong>Organiza el espacio:</strong> cada producto en un lugar fijo y con su referencia visible.</li>
+<li><strong>Primero en entrar, primero en salir:</strong> vende primero lo más antiguo, sobre todo si tiene fecha de vencimiento.</li>
+<li><strong>Revisa lo que recibes:</strong> cuenta la mercancía al recibirla y compárala con la factura del proveedor.</li>
+<li><strong>Limita quién mueve el inventario:</strong> entre menos personas, más fácil saber qué pasó cuando algo falta.</li>
+</ul>
+
+<h2>¿Cuaderno, Excel o app?</h2>
+<p>Cualquiera sirve si lo usas todos los días. El cuaderno es fácil, pero sumar y buscar se vuelve lento. Una hoja de cálculo o una app hacen las cuentas solas y te muestran alertas. <a href="https://ventas.mi-kit.app/">Mi Kit Ventas</a> te permite registrar ventas e inventario de tu negocio y generar comprobantes desde el celular.</p>
+
+    <div class="apps-rel">
+      <h2>Herramientas relacionadas</h2>
+      <ul><li><a href="https://ventas.mi-kit.app/">Mi Kit Ventas</a>: registra ventas e inventario y genera comprobantes.</li><li><a href="https://caja.mi-kit.app/">Mi Kit Caja</a>: controla los gastos menores del negocio.</li></ul>
+    </div>
+    <h2>Otras guías</h2>
+    <ul><li><a href="/guias/comprobante-de-venta.html">Comprobante de venta: qué es, qué datos lleva y en qué se diferencia de la factura</a></li><li><a href="/guias/calcular-precio-de-venta.html">Cómo calcular el precio de venta de un producto sin perder plata</a></li><li><a href="/guias/copiar-texto-de-un-pdf.html">Por qué el texto copiado de un PDF sale desordenado y cómo arreglarlo</a></li><li><a href="/guias/proteger-documentos-personales.html">Cómo proteger tus documentos personales cuando los usas en internet</a></li><li><a href="/guias/organizar-documentos-digitales.html">Cómo organizar tus documentos digitales para tenerlos a la mano en cualquier trámite</a></li><li><a href="/guias/documentos-para-buscar-empleo.html">Documentos para buscar empleo en Colombia: lista para tener todo listo</a></li></ul>
+  </main>
+
+  <footer>
+    <div>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a></div>
+    <nav><a href="/guias/">Guías</a> · <a href="/sobre.html">Sobre Mi Kit</a> · <a href="/sobre.html#contacto">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a></nav>
+    <div style="margin-top:8px">© <span id="anio"></span> Mi Kit.</div>
+  </footer>
+  <script>document.getElementById("anio").textContent=new Date().getFullYear();</script>
+</body>
+</html>

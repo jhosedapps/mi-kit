@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo calcular tu nota final y cuánto necesitas para pasar una materia | Mi Kit</title>
+  <meta name="description" content="Aprende a calcular tu nota definitiva con porcentajes (promedio ponderado) y a saber qué nota necesitas en el último corte para aprobar, con ejemplos en escala de 0 a 5.">
+  <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/guias/calcular-nota-final.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo calcular tu nota final y cuánto necesitas para pasar una materia | Mi Kit">
+  <meta property="og:description" content="Aprende a calcular tu nota definitiva con porcentajes (promedio ponderado) y a saber qué nota necesitas en el último corte para aprobar, con ejemplos en escala de 0 a 5.">
+  <meta property="og:url" content="https://mi-kit.app/guias/calcular-nota-final.html">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo calcular tu nota final y cuánto necesitas para pasar una materia", "description": "Aprende a calcular tu nota definitiva con porcentajes (promedio ponderado) y a saber qué nota necesitas en el último corte para aprobar, con ejemplos en escala de 0 a 5.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Jhosed Beltrán", "url": "https://mi-kit.app/sobre.html"}, "publisher": {"@type": "Organization", "name": "Mi Kit", "url": "https://mi-kit.app/", "logo": {"@type": "ImageObject", "url": "https://mi-kit.app/icon-512.png"}}, "mainEntityOfPage": "https://mi-kit.app/guias/calcular-nota-final.html", "inLanguage": "es"}</script>
+  <style>
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8E0000;
+      --rojo-suave: #FDECEA;
+      --texto: #1F1F1F;
+      --gris: #5F6368;
+      --borde: #E6E6E6;
+      --fondo: #FAFAFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      max-width: 1080px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .marca .sello {
+      width: 36px; height: 36px; display: block;
+    }
+    .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
+    .barra nav a:hover { color: var(--rojo); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+      color: #fff; text-align: center;
+      padding: 72px 20px 80px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto 28px; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--rojo);
+      font-weight: 700; padding: 12px 26px; border-radius: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .titulo-seccion { text-align: center; margin-bottom: 36px; }
+    .titulo-seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
+    .titulo-seccion p { color: var(--gris); }
+
+    .apps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .app {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .app:hover { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(198,40,40,.10); }
+    .app .icono {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--rojo-suave); color: var(--rojo);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .app .icono svg { width: 28px; height: 28px; }
+    .app h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .app p { color: var(--gris); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+    .app .accion {
+      align-self: flex-start; font-weight: 600; font-size: .95rem;
+      padding: 9px 18px; border-radius: 8px;
+      background: var(--rojo); color: #fff;
+    }
+    .app .accion:hover { background: var(--rojo-oscuro); }
+    .app.pronto .accion { background: #EEE; color: var(--gris); pointer-events: none; }
+    .etiqueta {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      color: var(--rojo); background: var(--rojo-suave);
+      padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+
+    .por-que {
+      display: grid; gap: 20px; margin-top: 64px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .por-que div { text-align: center; padding: 10px; }
+    .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .por-que p { color: var(--gris); font-size: .95rem; }
+
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
+    footer {
+      background: #fff; border-top: 1px solid var(--borde);
+      text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
+    }
+    footer a { color: var(--rojo); font-weight: 600; }
+    footer .redes { margin-bottom: 8px; }
+
+    @media (max-width: 560px) {
+      .barra nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style><style>
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+  .doc h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin-bottom:8px}
+  .doc .lead{color:var(--gris);font-size:1.05rem;margin-bottom:26px}
+  .doc h2{font-size:1.25rem;margin:28px 0 8px}
+  .doc p,.doc li{margin-bottom:10px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--rojo);font-weight:600}
+  .caja-contacto{background:var(--rojo-suave);border-radius:14px;padding:18px 20px;margin-top:10px}
+  footer nav{margin-top:8px}
+  footer nav a{margin:0 8px}
+</style>
+<style>
+  .doc h3{font-size:1.05rem;margin:18px 0 6px}
+  .doc ol{padding-left:22px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:#fff;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--borde);padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:var(--rojo-suave)}
+  .migas{font-size:.88rem;color:var(--gris);margin-bottom:14px}
+  .migas a{color:var(--gris);font-weight:400}
+  .meta{font-size:.88rem;color:var(--gris);margin:2px 0 20px}
+  .apps-rel{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-top:28px}
+  .apps-rel h2{margin-top:0}
+  .lista-guias{list-style:none;padding:0!important}
+  .lista-guias li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .lista-guias li a{font-size:1.05rem}
+  .lista-guias li p{color:var(--gris);margin:6px 0 0;font-size:.95rem}
+</style>
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img class="sello" src="/logo.svg" alt="" width="36" height="36">Mi Kit</a>
+      <nav><a href="/#apps">Apps</a><a href="/guias/">Guías</a><a href="/sobre.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="migas"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
+    <h1>Cómo calcular tu nota final y cuánto necesitas para pasar una materia</h1>
+    <p class="meta">Por <a href="/sobre.html">Jhosed Beltrán</a> · Actualizado el 10 de diciembre de 2026</p>
+    <p class="lead">A mitad de semestre casi todos nos hacemos la misma pregunta: ¿cuánto necesito sacar en el final para pasar? La respuesta sale con una cuenta sencilla que puedes hacer en un minuto.</p>
+
+<h2>Cómo funcionan las notas con porcentajes</h2>
+<p>En la mayoría de colegios y universidades de Colombia la nota va de 0 a 5 y cada evaluación vale un porcentaje distinto. Por ejemplo, el primer corte vale 30 %, el segundo 30 % y el examen final 40 %. La nota definitiva no es el promedio simple de las notas, sino un <strong>promedio ponderado</strong>: cada nota pesa según su porcentaje.</p>
+
+<h2>La fórmula</h2>
+<p>Multiplica cada nota por su porcentaje (escrito en decimal) y suma los resultados:</p>
+<p><strong>Nota final = (nota 1 × % 1) + (nota 2 × % 2) + (nota 3 × % 3)…</strong></p>
+<p>Recuerda que 30 % en decimal es 0,30; 40 % es 0,40, y así.</p>
+
+<h3>Ejemplo</h3>
+<table>
+<thead><tr><th>Evaluación</th><th>Porcentaje</th><th>Nota</th><th>Aporte</th></tr></thead>
+<tbody>
+<tr><td>Primer corte</td><td>30 %</td><td>3,5</td><td>3,5 × 0,30 = 1,05</td></tr>
+<tr><td>Segundo corte</td><td>30 %</td><td>2,8</td><td>2,8 × 0,30 = 0,84</td></tr>
+<tr><td>Examen final</td><td>40 %</td><td>3,4</td><td>3,4 × 0,40 = 1,36</td></tr>
+<tr><td colspan="3"><strong>Nota definitiva</strong></td><td><strong>3,25</strong></td></tr>
+</tbody>
+</table>
+<p>Si la nota mínima para aprobar es 3,0, en este ejemplo pasaste.</p>
+
+<h2>¿Cuánto necesito en el final para pasar?</h2>
+<p>Aquí está el truco. Primero suma lo que ya llevas acumulado; luego mira cuánto te falta para llegar a la nota mínima, y divide eso entre el porcentaje del examen que te queda.</p>
+<p><strong>Nota necesaria = (nota mínima − lo que llevas acumulado) ÷ porcentaje que falta</strong></p>
+
+<h3>Ejemplo</h3>
+<p>Llevas 3,5 en el primer corte (30 %) y 2,8 en el segundo (30 %). Acumulado: 1,05 + 0,84 = <strong>1,89</strong>. Para pasar con 3,0 te faltan 3,0 − 1,89 = 1,11 puntos. El final vale 40 %, entonces:</p>
+<p>1,11 ÷ 0,40 = <strong>2,78</strong></p>
+<p>Necesitas sacar al menos 2,78 en el final para pasar la materia.</p>
+<p>Si el resultado da más de 5,0, significa que ya no es posible pasar solo con ese examen, y vale la pena hablar con el profesor sobre opciones como habilitación, supletorio o actividades de recuperación, según el reglamento de tu institución.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Promediar sin porcentajes.</strong> Si sumas las tres notas y divides entre tres, el resultado está mal cuando los cortes no valen lo mismo.</li>
+<li><strong>Olvidar las notas internas de cada corte.</strong> Muchas veces un corte se compone de quices, talleres y un parcial con sus propios porcentajes. Primero calcula la nota del corte y luego úsala en la fórmula general.</li>
+<li><strong>Redondear antes de tiempo.</strong> Redondea solo al final, y según la regla de tu institución: algunas aproximan a una cifra decimal y otras a dos.</li>
+<li><strong>Suponer la nota mínima.</strong> En la mayoría de instituciones es 3,0, pero revisa tu reglamento estudiantil: hay programas y posgrados con mínimos distintos.</li>
+</ul>
+
+<h2>Cómo calcular tu promedio del semestre</h2>
+<p>El promedio del semestre también es ponderado, pero esta vez por <strong>créditos</strong>. Multiplica la nota definitiva de cada materia por sus créditos, suma todo y divide entre el total de créditos. Una materia de 4 créditos pesa el doble que una de 2.</p>
+
+<h2>Hazlo sin cuentas</h2>
+<p>Si prefieres no hacer cuentas a mano, <a href="https://estudiante.mi-kit.app/">Mi Kit Estudiante</a> te ayuda a calcular tus notas y cuánto necesitas para pasar, directamente en el celular y sin crear cuenta.</p>
+
+    <div class="apps-rel">
+      <h2>Herramientas relacionadas</h2>
+      <ul><li><a href="https://estudiante.mi-kit.app/">Mi Kit Estudiante</a>: calcula tus notas, cuánto necesitas para pasar y arma tu horario.</li></ul>
+    </div>
+    <h2>Otras guías</h2>
+    <ul><li><a href="/guias/organizar-horario-de-estudio.html">Cómo organizar tu horario de clases y de estudio en el semestre</a></li><li><a href="/guias/informe-fotografico.html">Cómo hacer un informe fotográfico para un contrato o una obra</a></li><li><a href="/guias/preoperacional-vehiculo.html">Preoperacional de vehículo: qué es y qué revisar en moto, carro o camioneta</a></li><li><a href="/guias/control-de-inventario.html">Cómo llevar el control de inventario de un negocio pequeño</a></li><li><a href="/guias/comprobante-de-venta.html">Comprobante de venta: qué es, qué datos lleva y en qué se diferencia de la factura</a></li><li><a href="/guias/calcular-precio-de-venta.html">Cómo calcular el precio de venta de un producto sin perder plata</a></li></ul>
+  </main>
+
+  <footer>
+    <div>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a></div>
+    <nav><a href="/guias/">Guías</a> · <a href="/sobre.html">Sobre Mi Kit</a> · <a href="/sobre.html#contacto">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a></nav>
+    <div style="margin-top:8px">© <span id="anio"></span> Mi Kit.</div>
+  </footer>
+  <script>document.getElementById("anio").textContent=new Date().getFullYear();</script>
+</body>
+</html>

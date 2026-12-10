@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprobante de venta: qué es, qué datos lleva y en qué se diferencia de la factura | Mi Kit</title>
+  <meta name="description" content="Qué es un comprobante o recibo de venta, qué información debe tener, para qué le sirve a un negocio pequeño y por qué no reemplaza la factura cuando estás obligado a facturar.">
+  <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/guias/comprobante-de-venta.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Comprobante de venta: qué es, qué datos lleva y en qué se diferencia de la factura | Mi Kit">
+  <meta property="og:description" content="Qué es un comprobante o recibo de venta, qué información debe tener, para qué le sirve a un negocio pequeño y por qué no reemplaza la factura cuando estás obligado a facturar.">
+  <meta property="og:url" content="https://mi-kit.app/guias/comprobante-de-venta.html">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comprobante de venta: qué es, qué datos lleva y en qué se diferencia de la factura", "description": "Qué es un comprobante o recibo de venta, qué información debe tener, para qué le sirve a un negocio pequeño y por qué no reemplaza la factura cuando estás obligado a facturar.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Jhosed Beltrán", "url": "https://mi-kit.app/sobre.html"}, "publisher": {"@type": "Organization", "name": "Mi Kit", "url": "https://mi-kit.app/", "logo": {"@type": "ImageObject", "url": "https://mi-kit.app/icon-512.png"}}, "mainEntityOfPage": "https://mi-kit.app/guias/comprobante-de-venta.html", "inLanguage": "es"}</script>
+  <style>
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8E0000;
+      --rojo-suave: #FDECEA;
+      --texto: #1F1F1F;
+      --gris: #5F6368;
+      --borde: #E6E6E6;
+      --fondo: #FAFAFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      max-width: 1080px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .marca .sello {
+      width: 36px; height: 36px; display: block;
+    }
+    .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
+    .barra nav a:hover { color: var(--rojo); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+      color: #fff; text-align: center;
+      padding: 72px 20px 80px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto 28px; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--rojo);
+      font-weight: 700; padding: 12px 26px; border-radius: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .titulo-seccion { text-align: center; margin-bottom: 36px; }
+    .titulo-seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
+    .titulo-seccion p { color: var(--gris); }
+
+    .apps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .app {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .app:hover { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(198,40,40,.10); }
+    .app .icono {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--rojo-suave); color: var(--rojo);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .app .icono svg { width: 28px; height: 28px; }
+    .app h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .app p { color: var(--gris); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+    .app .accion {
+      align-self: flex-start; font-weight: 600; font-size: .95rem;
+      padding: 9px 18px; border-radius: 8px;
+      background: var(--rojo); color: #fff;
+    }
+    .app .accion:hover { background: var(--rojo-oscuro); }
+    .app.pronto .accion { background: #EEE; color: var(--gris); pointer-events: none; }
+    .etiqueta {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      color: var(--rojo); background: var(--rojo-suave);
+      padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+
+    .por-que {
+      display: grid; gap: 20px; margin-top: 64px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .por-que div { text-align: center; padding: 10px; }
+    .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .por-que p { color: var(--gris); font-size: .95rem; }
+
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
+    footer {
+      background: #fff; border-top: 1px solid var(--borde);
+      text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
+    }
+    footer a { color: var(--rojo); font-weight: 600; }
+    footer .redes { margin-bottom: 8px; }
+
+    @media (max-width: 560px) {
+      .barra nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style><style>
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+  .doc h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin-bottom:8px}
+  .doc .lead{color:var(--gris);font-size:1.05rem;margin-bottom:26px}
+  .doc h2{font-size:1.25rem;margin:28px 0 8px}
+  .doc p,.doc li{margin-bottom:10px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--rojo);font-weight:600}
+  .caja-contacto{background:var(--rojo-suave);border-radius:14px;padding:18px 20px;margin-top:10px}
+  footer nav{margin-top:8px}
+  footer nav a{margin:0 8px}
+</style>
+<style>
+  .doc h3{font-size:1.05rem;margin:18px 0 6px}
+  .doc ol{padding-left:22px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:#fff;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--borde);padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:var(--rojo-suave)}
+  .migas{font-size:.88rem;color:var(--gris);margin-bottom:14px}
+  .migas a{color:var(--gris);font-weight:400}
+  .meta{font-size:.88rem;color:var(--gris);margin:2px 0 20px}
+  .apps-rel{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-top:28px}
+  .apps-rel h2{margin-top:0}
+  .lista-guias{list-style:none;padding:0!important}
+  .lista-guias li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .lista-guias li a{font-size:1.05rem}
+  .lista-guias li p{color:var(--gris);margin:6px 0 0;font-size:.95rem}
+</style>
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img class="sello" src="/logo.svg" alt="" width="36" height="36">Mi Kit</a>
+      <nav><a href="/#apps">Apps</a><a href="/guias/">Guías</a><a href="/sobre.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="migas"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
+    <h1>Comprobante de venta: qué es, qué datos lleva y en qué se diferencia de la factura</h1>
+    <p class="meta">Por <a href="/sobre.html">Jhosed Beltrán</a> · Actualizado el 10 de diciembre de 2026</p>
+    <p class="lead">Un cliente te pide "algo que diga que me vendiste esto" y no tienes nada que darle. El comprobante de venta resuelve eso y, de paso, ordena las cuentas de tu negocio.</p>
+
+<h2>¿Qué es un comprobante de venta?</h2>
+<p>Es un documento que deja constancia de una venta: qué se vendió, a quién, cuándo, a qué precio y cómo se pagó. También se le llama recibo de venta o nota de venta. Le sirve al cliente como prueba de su compra y al negocio como soporte de su ingreso.</p>
+
+<h2>Qué datos debe tener</h2>
+<ul>
+<li><strong>Datos del negocio:</strong> nombre, número de identificación o NIT, dirección y teléfono.</li>
+<li><strong>Número consecutivo:</strong> cada comprobante con un número que no se repita (0001, 0002…). Esto te permite saber si falta alguno.</li>
+<li><strong>Fecha</strong> de la venta.</li>
+<li><strong>Datos del cliente:</strong> al menos el nombre; si es una venta grande o a crédito, también su identificación y contacto.</li>
+<li><strong>Detalle:</strong> producto o servicio, cantidad, precio unitario y total por línea.</li>
+<li><strong>Total</strong> de la venta y descuentos, si hubo.</li>
+<li><strong>Forma de pago:</strong> efectivo, transferencia, tarjeta, crédito.</li>
+<li><strong>Saldo pendiente,</strong> si la venta fue a crédito o con abono.</li>
+</ul>
+
+<h2>Para qué le sirve a tu negocio</h2>
+<ul>
+<li><strong>Controlar los ingresos:</strong> sumando los comprobantes del día sabes cuánto vendiste.</li>
+<li><strong>Cuadrar la caja:</strong> comparas el total de comprobantes con el dinero que hay.</li>
+<li><strong>Manejar ventas a crédito:</strong> queda claro cuánto debe cada cliente.</li>
+<li><strong>Atender cambios y garantías:</strong> el cliente muestra el comprobante y sabes cuándo y a qué precio compró.</li>
+<li><strong>Dar confianza:</strong> un cliente que recibe un comprobante ordenado percibe un negocio serio.</li>
+</ul>
+
+<h2>Comprobante de venta no es lo mismo que factura</h2>
+<p>Este punto es importante. En Colombia, las personas y empresas que están obligadas a facturar deben expedir <strong>factura electrónica</strong> (u otro documento equivalente autorizado por la DIAN), con los requisitos que establece la norma. Un comprobante de venta hecho por tu cuenta <strong>no reemplaza</strong> la factura cuando tienes esa obligación.</p>
+<p>Quién está obligado a facturar y desde cuándo depende de tu actividad, tus ingresos y tu régimen, y las reglas cambian con el tiempo. Por eso, si tienes dudas, consulta con un contador o revisa los canales oficiales de la DIAN.</p>
+<p>Si no estás obligado a facturar, el comprobante de venta sigue siendo muy útil como soporte interno y para tus clientes.</p>
+
+<h2>Buenas prácticas</h2>
+<ul>
+<li>Haz un comprobante por <strong>cada venta</strong>, no solo cuando el cliente lo pide.</li>
+<li>No saltes números ni reutilices consecutivos.</li>
+<li>Si te equivocas, anula el comprobante (márcalo como anulado) en vez de borrarlo, para que el consecutivo siga completo.</li>
+<li>Guarda una copia: en papel o en digital.</li>
+<li>Si envías el comprobante por WhatsApp o correo, mándalo en PDF o imagen clara, nunca editable.</li>
+</ul>
+
+<h2>Hazlo desde el celular</h2>
+<p>Con <a href="https://ventas.mi-kit.app/">Mi Kit Ventas</a> registras las ventas y el inventario de tu negocio y generas comprobantes desde el celular. Para el resto de las cuentas de tu negocio, lee nuestra guía sobre <a href="/guias/cuentas-pequeno-negocio.html">cómo llevar las cuentas de un pequeño negocio</a>.</p>
+
+    <div class="apps-rel">
+      <h2>Herramientas relacionadas</h2>
+      <ul><li><a href="https://ventas.mi-kit.app/">Mi Kit Ventas</a>: genera comprobantes y controla ventas e inventario.</li></ul>
+    </div>
+    <h2>Otras guías</h2>
+    <ul><li><a href="/guias/calcular-precio-de-venta.html">Cómo calcular el precio de venta de un producto sin perder plata</a></li><li><a href="/guias/copiar-texto-de-un-pdf.html">Por qué el texto copiado de un PDF sale desordenado y cómo arreglarlo</a></li><li><a href="/guias/proteger-documentos-personales.html">Cómo proteger tus documentos personales cuando los usas en internet</a></li><li><a href="/guias/organizar-documentos-digitales.html">Cómo organizar tus documentos digitales para tenerlos a la mano en cualquier trámite</a></li><li><a href="/guias/documentos-para-buscar-empleo.html">Documentos para buscar empleo en Colombia: lista para tener todo listo</a></li><li><a href="/guias/instalar-app-web.html">Qué es una app web y cómo instalarla en tu celular o computador</a></li></ul>
+  </main>
+
+  <footer>
+    <div>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a></div>
+    <nav><a href="/guias/">Guías</a> · <a href="/sobre.html">Sobre Mi Kit</a> · <a href="/sobre.html#contacto">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a></nav>
+    <div style="margin-top:8px">© <span id="anio"></span> Mi Kit.</div>
+  </footer>
+  <script>document.getElementById("anio").textContent=new Date().getFullYear();</script>
+</body>
+</html>
