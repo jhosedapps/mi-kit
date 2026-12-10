@@ -2,15 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mi-kit.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://mi-kit.app/guias/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/guias/proteger-documentos-personales.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/guias/organizar-documentos-digitales.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/guias/documentos-para-buscar-empleo.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/guias/instalar-app-web.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/guias/formatos-de-archivo.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/guias/cuentas-pequeno-negocio.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mi-kit.app/sobre.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://mi-kit.app/privacidad.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://mi-kit.app/terminos.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qué es una app web y cómo instalarla en tu celular o computador | Mi Kit</title>
+  <meta name="description" content="Explicación sencilla de qué es una app web (PWA), en qué se diferencia de una app de tienda y cómo instalarla en Android, iPhone y computador paso a paso.">
+  <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/guias/instalar-app-web.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qué es una app web y cómo instalarla en tu celular o computador | Mi Kit">
+  <meta property="og:description" content="Explicación sencilla de qué es una app web (PWA), en qué se diferencia de una app de tienda y cómo instalarla en Android, iPhone y computador paso a paso.">
+  <meta property="og:url" content="https://mi-kit.app/guias/instalar-app-web.html">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Qué es una app web y cómo instalarla en tu celular o computador", "description": "Explicación sencilla de qué es una app web (PWA), en qué se diferencia de una app de tienda y cómo instalarla en Android, iPhone y computador paso a paso.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Jhosed Beltrán", "url": "https://mi-kit.app/sobre.html"}, "publisher": {"@type": "Organization", "name": "Mi Kit", "url": "https://mi-kit.app/", "logo": {"@type": "ImageObject", "url": "https://mi-kit.app/icon-512.png"}}, "mainEntityOfPage": "https://mi-kit.app/guias/instalar-app-web.html", "inLanguage": "es"}</script>
+  <style>
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8E0000;
+      --rojo-suave: #FDECEA;
+      --texto: #1F1F1F;
+      --gris: #5F6368;
+      --borde: #E6E6E6;
+      --fondo: #FAFAFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      max-width: 1080px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .marca .sello {
+      width: 36px; height: 36px; display: block;
+    }
+    .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
+    .barra nav a:hover { color: var(--rojo); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+      color: #fff; text-align: center;
+      padding: 72px 20px 80px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto 28px; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--rojo);
+      font-weight: 700; padding: 12px 26px; border-radius: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .titulo-seccion { text-align: center; margin-bottom: 36px; }
+    .titulo-seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
+    .titulo-seccion p { color: var(--gris); }
+
+    .apps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .app {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .app:hover { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(198,40,40,.10); }
+    .app .icono {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--rojo-suave); color: var(--rojo);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .app .icono svg { width: 28px; height: 28px; }
+    .app h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .app p { color: var(--gris); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+    .app .accion {
+      align-self: flex-start; font-weight: 600; font-size: .95rem;
+      padding: 9px 18px; border-radius: 8px;
+      background: var(--rojo); color: #fff;
+    }
+    .app .accion:hover { background: var(--rojo-oscuro); }
+    .app.pronto .accion { background: #EEE; color: var(--gris); pointer-events: none; }
+    .etiqueta {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      color: var(--rojo); background: var(--rojo-suave);
+      padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+
+    .por-que {
+      display: grid; gap: 20px; margin-top: 64px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .por-que div { text-align: center; padding: 10px; }
+    .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .por-que p { color: var(--gris); font-size: .95rem; }
+
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
+    footer {
+      background: #fff; border-top: 1px solid var(--borde);
+      text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
+    }
+    footer a { color: var(--rojo); font-weight: 600; }
+    footer .redes { margin-bottom: 8px; }
+
+    @media (max-width: 560px) {
+      .barra nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style><style>
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+  .doc h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin-bottom:8px}
+  .doc .lead{color:var(--gris);font-size:1.05rem;margin-bottom:26px}
+  .doc h2{font-size:1.25rem;margin:28px 0 8px}
+  .doc p,.doc li{margin-bottom:10px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--rojo);font-weight:600}
+  .caja-contacto{background:var(--rojo-suave);border-radius:14px;padding:18px 20px;margin-top:10px}
+  footer nav{margin-top:8px}
+  footer nav a{margin:0 8px}
+</style>
+<style>
+  .doc h3{font-size:1.05rem;margin:18px 0 6px}
+  .doc ol{padding-left:22px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:#fff;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--borde);padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:var(--rojo-suave)}
+  .migas{font-size:.88rem;color:var(--gris);margin-bottom:14px}
+  .migas a{color:var(--gris);font-weight:400}
+  .meta{font-size:.88rem;color:var(--gris);margin:2px 0 20px}
+  .apps-rel{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-top:28px}
+  .apps-rel h2{margin-top:0}
+  .lista-guias{list-style:none;padding:0!important}
+  .lista-guias li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .lista-guias li a{font-size:1.05rem}
+  .lista-guias li p{color:var(--gris);margin:6px 0 0;font-size:.95rem}
+</style>
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img class="sello" src="/logo.svg" alt="" width="36" height="36">Mi Kit</a>
+      <nav><a href="/#apps">Apps</a><a href="/guias/">Guías</a><a href="/sobre.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="migas"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
+    <h1>Qué es una app web y cómo instalarla en tu celular o computador</h1>
+    <p class="meta">Por <a href="/sobre.html">Jhosed Beltrán</a> · Actualizado el 10 de diciembre de 2026</p>
+    <p class="lead">Muchas herramientas de hoy no necesitan descargarse de una tienda de aplicaciones: funcionan desde el navegador y, si quieres, las puedes instalar con un ícono en tu pantalla, como cualquier otra app.</p>
+
+<h2>¿Qué es una app web?</h2>
+<p>Una app web es una aplicación que se abre desde el navegador (Chrome, Edge, Safari, etc.) con una dirección de internet, igual que una página. La diferencia es que está hecha para que la uses como una herramienta: botones grandes, funciones concretas y, en muchos casos, la posibilidad de funcionar sin conexión.</p>
+<p>Cuando una app web se puede instalar, se le llama <strong>PWA</strong> (por sus siglas en inglés, <em>Progressive Web App</em> o aplicación web progresiva). Al instalarla, te aparece un ícono en la pantalla de inicio o en el menú del computador, se abre en su propia ventana sin la barra del navegador y puede seguir funcionando aunque no tengas internet.</p>
+
+<h2>Ventajas de una app web</h2>
+<ul>
+<li><strong>Ocupa muy poco espacio.</strong> No descargas cientos de megas como con muchas apps de tienda.</li>
+<li><strong>Siempre está actualizada.</strong> Cada vez que la abres con internet, se actualiza sola.</li>
+<li><strong>Funciona en cualquier equipo.</strong> La misma app sirve en Android, iPhone, Windows o Mac.</li>
+<li><strong>Puedes probarla sin instalar nada.</strong> Si no te gusta, simplemente cierras la pestaña.</li>
+<li><strong>Pide menos permisos.</strong> El navegador controla a qué puede acceder la app y te pregunta antes de usar la cámara o el micrófono.</li>
+</ul>
+
+<h2>Cómo instalar una app web en Android</h2>
+<ol>
+<li>Abre la dirección de la app en <strong>Google Chrome</strong>.</li>
+<li>Toca el menú de los tres puntos, arriba a la derecha.</li>
+<li>Elige <strong>"Instalar app"</strong> o <strong>"Agregar a la pantalla principal"</strong> (el nombre cambia según la versión).</li>
+<li>Confirma. El ícono aparecerá junto a tus otras aplicaciones.</li>
+</ol>
+<p>En algunos casos, Chrome te muestra directamente un aviso en la parte de abajo para instalar la app.</p>
+
+<h2>Cómo instalarla en iPhone o iPad</h2>
+<ol>
+<li>Abre la dirección de la app en <strong>Safari</strong>.</li>
+<li>Toca el botón de <strong>Compartir</strong> (el cuadrado con una flecha hacia arriba).</li>
+<li>Busca y elige <strong>"Agregar a inicio"</strong>.</li>
+<li>Cambia el nombre si quieres y toca <strong>Agregar</strong>.</li>
+</ol>
+
+<h2>Cómo instalarla en el computador</h2>
+<ol>
+<li>Abre la app en <strong>Chrome</strong> o <strong>Microsoft Edge</strong>.</li>
+<li>Busca en la barra de direcciones, a la derecha, un ícono de instalar (una pantalla con una flecha o un signo +).</li>
+<li>Haz clic en <strong>Instalar</strong>.</li>
+<li>La app quedará en el menú de inicio y podrás anclarla a la barra de tareas.</li>
+</ol>
+<p>Si no ves el ícono, abre el menú del navegador y busca la opción "Instalar" o "Aplicaciones".</p>
+
+<h2>¿Cómo se desinstala?</h2>
+<p>Igual que cualquier app. En Android, mantén presionado el ícono y elige desinstalar. En iPhone, mantén presionado el ícono y elige eliminar. En el computador, abre la app, ve al menú de la ventana (los tres puntos) y elige desinstalar.</p>
+
+<h2>¿Las apps web son seguras?</h2>
+<p>Una app web funciona dentro del navegador, que la aísla del resto de tu equipo. Eso no significa que todas sean confiables: igual que con cualquier app, fíjate en quién la publica, si tiene política de privacidad y qué hace con tus datos. Una buena señal es que la app procese tus archivos en tu dispositivo, sin subirlos a un servidor.</p>
+
+<h2>¿App web o app de tienda?</h2>
+<p>Depende de lo que necesites. Para juegos pesados o funciones muy ligadas al sistema, una app de tienda puede funcionar mejor. Para herramientas del día a día (convertir un archivo, hacer una hoja de vida, llevar unas cuentas), una app web suele ser suficiente y mucho más liviana.</p>
+<p>Todas las apps de Mi Kit son apps web que puedes usar directamente desde el navegador o instalar en tu celular o computador. Algunas también están disponibles en Microsoft Store para Windows.</p>
+
+    <div class="apps-rel">
+      <h2>Herramientas relacionadas</h2>
+      <ul><li><a href="/#apps">Ver todas las apps de Mi Kit</a>: herramientas gratuitas que puedes instalar en tu celular o computador.</li></ul>
+    </div>
+    <h2>Otras guías</h2>
+    <ul><li><a href="/guias/proteger-documentos-personales.html">Cómo proteger tus documentos personales cuando los usas en internet</a></li><li><a href="/guias/organizar-documentos-digitales.html">Cómo organizar tus documentos digitales para tenerlos a la mano en cualquier trámite</a></li><li><a href="/guias/documentos-para-buscar-empleo.html">Documentos para buscar empleo en Colombia: lista para tener todo listo</a></li><li><a href="/guias/formatos-de-archivo.html">PDF, JPG, PNG o WEBP: qué formato de archivo usar según lo que necesitas</a></li><li><a href="/guias/cuentas-pequeno-negocio.html">Cómo llevar las cuentas de un pequeño negocio sin complicarte</a></li></ul>
+  </main>
+
+  <footer>
+    <div>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a></div>
+    <nav><a href="/guias/">Guías</a> · <a href="/sobre.html">Sobre Mi Kit</a> · <a href="/sobre.html#contacto">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a></nav>
+    <div style="margin-top:8px">© <span id="anio"></span> Mi Kit.</div>
+  </footer>
+  <script>document.getElementById("anio").textContent=new Date().getFullYear();</script>
+</body>
+</html>

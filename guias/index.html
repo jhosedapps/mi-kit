@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guías Mi Kit — Trámites, documentos y herramientas del día a día</title>
+  <meta name="description" content="Guías prácticas en español sobre documentos, empleo, formatos de archivo, apps web y cuentas de pequeños negocios en Colombia.">
+  <meta name="theme-color" content="#C62828">
+  <link rel="canonical" href="https://mi-kit.app/guias/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Guías Mi Kit — Trámites, documentos y herramientas del día a día">
+  <meta property="og:description" content="Guías prácticas en español sobre documentos, empleo, formatos de archivo, apps web y cuentas de pequeños negocios en Colombia.">
+  <meta property="og:url" content="https://mi-kit.app/guias/">
+  <meta property="og:image" content="https://mi-kit.app/icon-512.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guías Mi Kit", "url": "https://mi-kit.app/guias/", "inLanguage": "es"}</script>
+  <style>
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8E0000;
+      --rojo-suave: #FDECEA;
+      --texto: #1F1F1F;
+      --gris: #5F6368;
+      --borde: #E6E6E6;
+      --fondo: #FAFAFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      max-width: 1080px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .marca .sello {
+      width: 36px; height: 36px; display: block;
+    }
+    .barra nav a { color: var(--gris); font-size: .95rem; margin-left: 20px; }
+    .barra nav a:hover { color: var(--rojo); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+      color: #fff; text-align: center;
+      padding: 72px 20px 80px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto 28px; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--rojo);
+      font-weight: 700; padding: 12px 26px; border-radius: 8px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .boton:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .titulo-seccion { text-align: center; margin-bottom: 36px; }
+    .titulo-seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
+    .titulo-seccion p { color: var(--gris); }
+
+    .apps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .app {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .app:hover { border-color: var(--rojo); box-shadow: 0 8px 22px rgba(198,40,40,.10); }
+    .app .icono {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--rojo-suave); color: var(--rojo);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .app .icono svg { width: 28px; height: 28px; }
+    .app h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .app p { color: var(--gris); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+    .app .accion {
+      align-self: flex-start; font-weight: 600; font-size: .95rem;
+      padding: 9px 18px; border-radius: 8px;
+      background: var(--rojo); color: #fff;
+    }
+    .app .accion:hover { background: var(--rojo-oscuro); }
+    .app.pronto .accion { background: #EEE; color: var(--gris); pointer-events: none; }
+    .etiqueta {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      color: var(--rojo); background: var(--rojo-suave);
+      padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+
+    .por-que {
+      display: grid; gap: 20px; margin-top: 64px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .por-que div { text-align: center; padding: 10px; }
+    .por-que h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .por-que p { color: var(--gris); font-size: .95rem; }
+
+    .guias { margin-top: 64px; }
+    .guias-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .guias-grid > div { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .guias-grid h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--rojo); }
+    .guias-grid ul { list-style: none; }
+    .guias-grid li { padding: 7px 0; border-top: 1px solid var(--borde); }
+    .guias-grid li:first-child { border-top: 0; }
+    .guias-grid a:hover { color: var(--rojo); text-decoration: underline; }
+
+    footer {
+      background: #fff; border-top: 1px solid var(--borde);
+      text-align: center; padding: 28px 20px; color: var(--gris); font-size: .9rem;
+    }
+    footer a { color: var(--rojo); font-weight: 600; }
+    footer .redes { margin-bottom: 8px; }
+
+    @media (max-width: 560px) {
+      .barra nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style><style>
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+  .doc h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.2;margin-bottom:8px}
+  .doc .lead{color:var(--gris);font-size:1.05rem;margin-bottom:26px}
+  .doc h2{font-size:1.25rem;margin:28px 0 8px}
+  .doc p,.doc li{margin-bottom:10px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--rojo);font-weight:600}
+  .caja-contacto{background:var(--rojo-suave);border-radius:14px;padding:18px 20px;margin-top:10px}
+  footer nav{margin-top:8px}
+  footer nav a{margin:0 8px}
+</style>
+<style>
+  .doc h3{font-size:1.05rem;margin:18px 0 6px}
+  .doc ol{padding-left:22px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 18px;background:#fff;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--borde);padding:8px 10px;text-align:left;vertical-align:top}
+  .doc th{background:var(--rojo-suave)}
+  .migas{font-size:.88rem;color:var(--gris);margin-bottom:14px}
+  .migas a{color:var(--gris);font-weight:400}
+  .meta{font-size:.88rem;color:var(--gris);margin:2px 0 20px}
+  .apps-rel{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-top:28px}
+  .apps-rel h2{margin-top:0}
+  .lista-guias{list-style:none;padding:0!important}
+  .lista-guias li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .lista-guias li a{font-size:1.05rem}
+  .lista-guias li p{color:var(--gris);margin:6px 0 0;font-size:.95rem}
+</style>
+<!-- ADS:START (Google AdSense: solo versión web) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6906422397815531" crossorigin="anonymous"></script>
+<!-- ADS:END -->
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img class="sello" src="/logo.svg" alt="" width="36" height="36">Mi Kit</a>
+      <nav><a href="/#apps">Apps</a><a href="/guias/">Guías</a><a href="/sobre.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="migas"><a href="/">Inicio</a> › Guías</div>
+    <h1>Guías Mi Kit</h1>
+    <p class="lead">Guías prácticas para resolver trámites y tareas del día a día: documentos, empleo, archivos, herramientas digitales y las cuentas de tu negocio. Escritas en lenguaje sencillo y pensadas para Colombia.</p>
+    <h2>Guías generales</h2>
+    <ul class="lista-guias"><li><a href="/guias/proteger-documentos-personales.html">Cómo proteger tus documentos personales cuando los usas en internet</a><p>Consejos prácticos para no exponer tu cédula, certificados y fotos cuando haces trámites o usas herramientas en línea: qué revisar antes de subir un archivo y qué hacer si ya lo subiste.</p></li><li><a href="/guias/organizar-documentos-digitales.html">Cómo organizar tus documentos digitales para tenerlos a la mano en cualquier trámite</a><p>Un método sencillo de carpetas y nombres de archivo para encontrar tu cédula, certificados y soportes en segundos, desde el celular o el computador.</p></li><li><a href="/guias/documentos-para-buscar-empleo.html">Documentos para buscar empleo en Colombia: lista para tener todo listo</a><p>Lista práctica de los documentos que suelen pedir las empresas en Colombia para aplicar a un empleo y para la contratación, con consejos para tenerlos listos en PDF.</p></li><li><a href="/guias/instalar-app-web.html">Qué es una app web y cómo instalarla en tu celular o computador</a><p>Explicación sencilla de qué es una app web (PWA), en qué se diferencia de una app de tienda y cómo instalarla en Android, iPhone y computador paso a paso.</p></li><li><a href="/guias/formatos-de-archivo.html">PDF, JPG, PNG o WEBP: qué formato de archivo usar según lo que necesitas</a><p>Guía sencilla para elegir el formato correcto: cuándo usar PDF, JPG, PNG o WEBP en documentos, fotos, logos y trámites, y cómo evitar archivos pesados o borrosos.</p></li><li><a href="/guias/cuentas-pequeno-negocio.html">Cómo llevar las cuentas de un pequeño negocio sin complicarte</a><p>Hábitos sencillos para controlar ingresos, gastos y caja en un emprendimiento o negocio pequeño: separar el dinero, registrar a diario, guardar soportes y hacer un cierre mensual.</p></li></ul>
+    <h2>Guías paso a paso de cada app</h2>
+    <p>Cada app de Mi Kit tiene sus propias guías con instrucciones detalladas:</p>
+    <h3>PDF</h3><ul><li><a href="https://pdf.mi-kit.app/guia-unir-pdf.html">Cómo unir varios PDF en uno</a></li><li><a href="https://pdf.mi-kit.app/guia-escanear-fotos-a-pdf.html">Cómo escanear fotos y pasarlas a PDF</a></li><li><a href="https://pdf.mi-kit.app/guia-quitar-contrasena-pdf.html">Cómo quitar la contraseña de un PDF</a></li><li><a href="https://pdf.mi-kit.app/guia-comprimir-pdf.html">Cómo comprimir un PDF</a></li><li><a href="https://pdf.mi-kit.app/guia-firmar-pdf.html">Cómo firmar un PDF</a></li></ul><h3>Hoja de vida</h3><ul><li><a href="https://cv.mi-kit.app/guia-hoja-de-vida-sin-experiencia.html">Hoja de vida sin experiencia</a></li><li><a href="https://cv.mi-kit.app/guia-perfil-profesional.html">Perfil profesional: fórmula y ejemplos</a></li><li><a href="https://cv.mi-kit.app/guia-datos-hoja-de-vida.html">Qué datos poner y cuáles no en la hoja de vida</a></li><li><a href="https://cv.mi-kit.app/guia-formato-unico-hoja-de-vida.html">Formato Único de Hoja de Vida (SIGEP)</a></li></ul><h3>Fotos para documentos</h3><ul><li><a href="https://foto.mi-kit.app/guia-foto-cedula.html">Foto para la cédula: cuándo te la toman</a></li><li><a href="https://foto.mi-kit.app/guia-foto-pasaporte.html">Foto para pasaporte colombiano</a></li><li><a href="https://foto.mi-kit.app/guia-foto-visa-estados-unidos.html">Foto para visa de Estados Unidos</a></li></ul><h3>Imágenes</h3><ul><li><a href="https://imagen.mi-kit.app/guia-quitar-fondo-foto-producto.html">Cómo quitarle el fondo a una foto de producto</a></li><li><a href="https://imagen.mi-kit.app/guia-copiar-texto-de-una-foto.html">Cómo copiar el texto de una foto</a></li></ul><h3>Audio</h3><ul><li><a href="https://audio.mi-kit.app/guia-nota-de-voz-whatsapp-a-mp3.html">Cómo pasar una nota de voz de WhatsApp a MP3</a></li><li><a href="https://audio.mi-kit.app/guia-sacar-audio-de-un-video.html">Cómo sacar el audio de un video</a></li></ul><h3>Caja menor</h3><ul><li><a href="https://caja.mi-kit.app/guia-que-es-la-caja-menor.html">Qué es la caja menor y cómo llevarla</a></li><li><a href="https://caja.mi-kit.app/guia-arqueo-de-caja.html">Cómo hacer un arqueo de caja</a></li></ul>
+  </main>
+
+  <footer>
+    <div>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@mi-kit.app">soporte@mi-kit.app</a></div>
+    <nav><a href="/guias/">Guías</a> · <a href="/sobre.html">Sobre Mi Kit</a> · <a href="/sobre.html#contacto">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a></nav>
+    <div style="margin-top:8px">© <span id="anio"></span> Mi Kit.</div>
+  </footer>
+  <script>document.getElementById("anio").textContent=new Date().getFullYear();</script>
+</body>
+</html>
