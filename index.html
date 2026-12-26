@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Kit — Herramientas útiles para tu día a día</title>
   <meta name="description" content="Mi Kit es una familia de apps gratuitas para el día a día: PDF, hoja de vida, fotos para documentos y más.">
-  <meta name="theme-color" content="#C62828">
+  <meta name="theme-color" content="#D7191F">
   <link rel="canonical" href="https://mi-kit.app/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mi Kit","url":"https://mi-kit.app/","logo":"https://mi-kit.app/icon-512.png","email":"soporte@mi-kit.app"}</script>
   <style>
     :root {
-      --rojo: #C62828;
+      --rojo: #D7191F;
       --rojo-oscuro: #8E0000;
       --rojo-suave: #FDECEA;
       --texto: #1F1F1F;
@@ -128,6 +128,13 @@
     @media (max-width: 560px) {
       .barra nav { display: none; }
       .hero { padding: 56px 18px 64px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --texto:#F3EEEE; --gris:#AA9FA0; --borde:#352D2E; --fondo:#141112; --rojo-suave:#3A1A1C; }
+      header, .app, .guias-grid > div, footer { background:#1E1A1B; }
+      .app.pronto .accion { background:#2A2425; }
+      .barra nav a:hover, .guias-grid h3, .guias-grid a:hover, footer a { color:#FF8A80; }
+      .app .icono, .app .etiqueta { color:#FF8A80; }
     }
   </style>
 <!-- ADS:START (Google AdSense: solo versión web) -->
@@ -377,7 +384,7 @@
     <button type="button" id="comboX" style="margin-top:12px;width:100%;border:0;border-radius:12px;padding:11px;background:#f1f1f1;font:inherit;font-weight:700;cursor:pointer">Cerrar</button>
   </div>
 </div>
-<style>.cbtn{display:block;text-align:center;background:#C62828;color:#fff;font-weight:700;padding:12px;border-radius:12px;margin:8px 0;text-decoration:none}</style>
+<style>.cbtn{display:block;text-align:center;background:#D7191F;color:#fff;font-weight:700;padding:12px;border-radius:12px;margin:8px 0;text-decoration:none}</style>
 <script>
 (function(){
   var p=new URLSearchParams(location.search), id=p.get('id');
