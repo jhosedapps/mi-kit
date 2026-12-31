@@ -49,7 +49,7 @@
     if (t && TRES.includes(t.payment_link_id)) claves = ["pdf", "lector", "cv", "foto"];
     else if (t && t.payment_link_id && !COMPLETO.includes(t.payment_link_id)) { caja.remove(); return; }
     titulo.textContent = t ? "¡Gracias por tu compra!" : "Activa tu compra";
-    texto.textContent = "Guarda este número de transacción: " + id + ". Toca cada app para activar Pro en este dispositivo.";
+    texto.textContent = "Guarda este número de transacción: " + id + ". Toca cada app para activar Pro en este dispositivo. En otro equipo, usa «Obtener Pro» → «¿Ya pagaste?».";
     claves.forEach(k => {
       const a = document.createElement("a");
       a.className = "boton"; a.style.border = "2px solid var(--rojo)"; a.textContent = APPS[k][0]; a.target = "_blank"; a.rel = "noopener";
